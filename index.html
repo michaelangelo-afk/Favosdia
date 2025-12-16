@@ -5,6 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LuxeStep | Premium Footwear</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        'pattern-slide': 'patternSlide 40s linear infinite',
+                        'stripe-move': 'stripeMove 1.5s linear infinite',
+                        'gradient-shift': 'gradientShift 3s ease infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        patternSlide: {
+                            'from': { backgroundPosition: '0 0' },
+                            'to': { backgroundPosition: '100px 100px' }
+                        },
+                        stripeMove: {
+                            '0%': { backgroundPosition: '0 0' },
+                            '100%': { backgroundPosition: '28.28px 0' }
+                        },
+                        gradientShift: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
@@ -72,6 +105,16 @@
             background: rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
+        }
+        
+        /* Enhanced Glassmorphism for Hero */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 0.5px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
         }
         
         /* Underline animation */
@@ -148,9 +191,123 @@
             background: #555;
         }
         
-        /* Parallax effect for hero */
-        .parallax-layer {
-            will-change: transform;
+        /* Animated SVG Pattern Background for Hero */
+        .pattern-bg {
+            background-color: #000000;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d4af37' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            animation: patternSlide 40s linear infinite;
+        }
+        
+        /* Colorful Striped Placeholder Effect */
+        .striped-placeholder::placeholder {
+            background-image: linear-gradient(
+                45deg,
+                #ff6b6b 25%,
+                #4ecdc4 25%,
+                #4ecdc4 50%,
+                #ff6b6b 50%,
+                #ff6b6b 75%,
+                #4ecdc4 75%,
+                #4ecdc4 100%
+            );
+            background-size: 28.28px 28.28px;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: stripeMove 1.5s linear infinite;
+            font-weight: 600;
+        }
+        
+        /* Gradient text effect */
+        .text-gradient {
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #ff6b6b);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 3s ease infinite;
+        }
+        
+        /* Animated background gradient */
+        .gradient-bg {
+            background: linear-gradient(-45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            background-size: 300% 300%;
+            animation: gradientShift 8s ease infinite;
+        }
+        
+        /* Floating animation */
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* Particle effects */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+        
+        /* Shimmer effect for product cards */
+        .shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .shimmer::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.1) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(30deg);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(30deg); }
+            100% { transform: translateX(100%) rotate(30deg); }
+        }
+        
+        /* Morphing shape */
+        .morphing-shape {
+            animation: morph 8s ease-in-out infinite;
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        }
+        
+        @keyframes morph {
+            0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+            100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+        
+        /* Custom cursor */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.2s;
+        }
+        
+        .cursor-dot {
+            width: 4px;
+            height: 4px;
+            background-color: var(--gold-primary);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
         }
         
         /* Number counter animation */
@@ -173,25 +330,20 @@
         .cart-pulse {
             animation: cartPulse 0.5s ease;
         }
-        
-        /* Gradient text */
-        .text-gradient {
-            background: linear-gradient(90deg, #D4AF37 0%, #F4E4C1 50%, #D4AF37 100%);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
     </style>
 </head>
 <body class="antialiased">
+    <!-- Custom Cursor -->
+    <div class="custom-cursor hidden md:block"></div>
+    <div class="cursor-dot hidden md:block"></div>
+    
     <!-- Navigation -->
     <nav id="navbar" class="fixed top-0 left-0 w-full z-50 py-5 transition-smooth transform -translate-y-full">
         <div class="container mx-auto px-6 md:px-12">
             <div class="flex items-center justify-between thin-border-bottom border-gray-300 border-opacity-20 pb-4">
                 <!-- Logo -->
                 <div class="flex items-center">
-                    <h1 class="font-thin-100 text-2xl tracking-widest">LUXE<span class="font-thin-200">STEP</span></h1>
+                    <h1 class="font-thin-100 text-2xl tracking-widest">LUXE<span class="font-thin-200 text-gradient">STEP</span></h1>
                 </div>
                 
                 <!-- Desktop Menu -->
@@ -204,7 +356,7 @@
                 
                 <!-- Cart & Search -->
                 <div class="flex items-center space-x-6">
-                    <button class="relative" id="cartButton">
+                    <button class="relative hover:scale-110 transition-transform" id="cartButton">
                         <i class="fas fa-shopping-bag text-lg"></i>
                         <span id="cartCount" class="absolute -top-2 -right-2 bg-white text-black text-xs w-5 h-5 flex items-center justify-center rounded-full thin-border border-gray-800">0</span>
                     </button>
@@ -216,29 +368,29 @@
         </div>
     </nav>
     
-    <!-- Hero Section -->
+    <!-- Hero Section with Pattern Background -->
     <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <!-- Background Video -->
-        <div class="absolute inset-0 z-0">
-            <div class="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black opacity-40 z-10"></div>
-            <video autoplay muted loop playsinline class="w-full h-full object-cover">
-                <source src="https://assets.mixkit.co/videos/preview/mixkit-close-up-of-shoes-on-a-footbridge-39837-large.mp4" type="video/mp4">
-            </video>
+        <!-- Animated Pattern Background -->
+        <div class="absolute inset-0 z-0 pattern-bg">
+            <!-- Gradient overlay -->
+            <div class="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black opacity-40"></div>
+            <!-- Floating particles -->
+            <div id="particles-container" class="absolute inset-0"></div>
         </div>
         
-        <!-- Hero Content -->
+        <!-- Hero Content with Glassmorphism -->
         <div class="relative z-20 container mx-auto px-6 md:px-12 text-center">
-            <div class="max-w-4xl mx-auto">
+            <div class="max-w-4xl mx-auto glass-card py-16 px-8 md:px-16">
                 <div class="mb-8 overflow-hidden">
-                    <h2 class="font-thin-100 text-5xl md:text-7xl tracking-wider mb-4 opacity-0 transform translate-y-10 transition-slow" id="heroTitle">Craftsmanship<span class="block text-xl md:text-2xl font-thin-200 mt-4">Redefined</span></h2>
+                    <h2 class="font-thin-100 text-5xl md:text-7xl tracking-wider mb-4 opacity-0 transform translate-y-10 transition-slow" id="heroTitle">Craftsmanship<span class="block text-xl md:text-2xl font-thin-200 mt-4 floating">Redefined</span></h2>
                 </div>
                 
                 <div class="mb-12 overflow-hidden">
-                    <p class="font-thin-200 text-lg md:text-xl max-w-2xl mx-auto opacity-0 transform translate-y-10 transition-slow delay-300" id="heroSubtitle">Where timeless design meets contemporary elegance. Each pair tells a story of meticulous craftsmanship.</p>
+                    <p class="font-thin-200 text-lg md:text-xl max-w-2xl mx-auto opacity-0 transform translate-y-10 transition-slow delay-300" id="heroSubtitle">Where <span class="text-gradient font-medium">timeless design</span> meets contemporary elegance. Each pair tells a story of meticulous craftsmanship.</p>
                 </div>
                 
                 <div class="overflow-hidden">
-                    <button class="btn-fill thin-border border-white text-white py-4 px-12 text-sm tracking-widest font-thin-200 opacity-0 transform translate-y-10 transition-slow delay-500" id="heroButton">
+                    <button class="btn-fill thin-border border-white text-white py-4 px-12 text-sm tracking-widest font-thin-200 opacity-0 transform translate-y-10 transition-slow delay-500 gradient-bg" id="heroButton">
                         <span class="relative z-10">EXPLORE COLLECTIONS</span>
                     </button>
                 </div>
@@ -254,6 +406,10 @@
                 </div>
             </div>
         </div>
+        
+        <!-- Animated decorative shape -->
+        <div class="absolute top-1/4 right-10 w-64 h-64 morphing-shape gradient-bg opacity-10 hidden md:block"></div>
+        <div class="absolute bottom-1/4 left-10 w-48 h-48 morphing-shape gradient-bg opacity-10 hidden md:block" style="animation-delay: -4s;"></div>
     </section>
     
     <!-- Collections Section -->
@@ -268,7 +424,7 @@
             <!-- Collection Grid -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4">
                 <!-- Collection 1 -->
-                <div class="image-zoom group relative overflow-hidden h-96 md:h-[500px] cursor-pointer">
+                <div class="image-zoom group relative overflow-hidden h-96 md:h-[500px] cursor-pointer shimmer">
                     <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60 z-10"></div>
                     <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2012&q=80" 
                          alt="Athletic Collection" class="w-full h-full object-cover">
@@ -280,7 +436,7 @@
                 </div>
                 
                 <!-- Collection 2 -->
-                <div class="image-zoom group relative overflow-hidden h-96 md:h-[500px] cursor-pointer mt-8 md:mt-16">
+                <div class="image-zoom group relative overflow-hidden h-96 md:h-[500px] cursor-pointer mt-8 md:mt-16 shimmer">
                     <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60 z-10"></div>
                     <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1964&q=80" 
                          alt="Formal Collection" class="w-full h-full object-cover">
@@ -292,7 +448,7 @@
                 </div>
                 
                 <!-- Collection 3 -->
-                <div class="image-zoom group relative overflow-hidden h-96 md:h-[500px] cursor-pointer">
+                <div class="image-zoom group relative overflow-hidden h-96 md:h-[500px] cursor-pointer shimmer">
                     <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60 z-10"></div>
                     <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1964&q=80" 
                          alt="Casual Collection" class="w-full h-full object-cover">
@@ -310,8 +466,11 @@
     </section>
     
     <!-- Featured Products -->
-    <section id="featured" class="py-24 bg-white">
-        <div class="container mx-auto px-6 md:px-12">
+    <section id="featured" class="py-24 bg-white relative overflow-hidden">
+        <!-- Background pattern -->
+        <div class="absolute inset-0 opacity-[0.02] pattern-bg" style="animation-duration: 60s;"></div>
+        
+        <div class="container mx-auto px-6 md:px-12 relative z-10">
             <!-- Section Header -->
             <div class="text-center mb-16">
                 <h3 class="font-thin-100 text-4xl md:text-5xl tracking-widest mb-6">Featured</h3>
@@ -322,7 +481,8 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 mb-16">
                 <!-- Product 1 -->
                 <div class="group relative">
-                    <div class="image-zoom overflow-hidden mb-6 h-80">
+                    <div class="image-zoom overflow-hidden mb-6 h-80 relative shimmer">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent z-10"></div>
                         <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1925&q=80" 
                              alt="Aether Runner" class="w-full h-full object-cover">
                     </div>
@@ -330,8 +490,8 @@
                         <h4 class="font-thin-200 text-xl mb-2">Aether Runner</h4>
                         <p class="font-thin-200 text-gray-500 text-sm mb-4 thin-border-bottom border-gray-100 pb-4">Lightweight performance</p>
                         <div class="flex items-center justify-between">
-                            <span class="text-lg font-thin-200">$249</span>
-                            <button class="add-to-cart thin-border border-gray-800 py-2 px-6 text-sm tracking-widest transition-smooth hover:bg-gray-800 hover:text-white" data-name="Aether Runner" data-price="249" data-id="1">
+                            <span class="text-lg font-thin-200 text-gradient">$249</span>
+                            <button class="add-to-cart thin-border border-gray-800 py-2 px-6 text-sm tracking-widest transition-smooth hover:bg-gray-800 hover:text-white gradient-bg" data-name="Aether Runner" data-price="249" data-id="1">
                                 ADD TO CART
                             </button>
                         </div>
@@ -340,7 +500,8 @@
                 
                 <!-- Product 2 -->
                 <div class="group relative">
-                    <div class="image-zoom overflow-hidden mb-6 h-80">
+                    <div class="image-zoom overflow-hidden mb-6 h-80 relative shimmer">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent z-10"></div>
                         <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1927&q=80" 
                              alt="Velox Classic" class="w-full h-full object-cover">
                     </div>
@@ -348,8 +509,8 @@
                         <h4 class="font-thin-200 text-xl mb-2">Velox Classic</h4>
                         <p class="font-thin-200 text-gray-500 text-sm mb-4 thin-border-bottom border-gray-100 pb-4">Timeless leather design</p>
                         <div class="flex items-center justify-between">
-                            <span class="text-lg font-thin-200">$319</span>
-                            <button class="add-to-cart thin-border border-gray-800 py-2 px-6 text-sm tracking-widest transition-smooth hover:bg-gray-800 hover:text-white" data-name="Velox Classic" data-price="319" data-id="2">
+                            <span class="text-lg font-thin-200 text-gradient">$319</span>
+                            <button class="add-to-cart thin-border border-gray-800 py-2 px-6 text-sm tracking-widest transition-smooth hover:bg-gray-800 hover:text-white gradient-bg" data-name="Velox Classic" data-price="319" data-id="2">
                                 ADD TO CART
                             </button>
                         </div>
@@ -358,7 +519,8 @@
                 
                 <!-- Product 3 -->
                 <div class="group relative">
-                    <div class="image-zoom overflow-hidden mb-6 h-80">
+                    <div class="image-zoom overflow-hidden mb-6 h-80 relative shimmer">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent z-10"></div>
                         <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1964&q=80" 
                              alt="Nova Sneaker" class="w-full h-full object-cover">
                     </div>
@@ -366,8 +528,8 @@
                         <h4 class="font-thin-200 text-xl mb-2">Nova Sneaker</h4>
                         <p class="font-thin-200 text-gray-500 text-sm mb-4 thin-border-bottom border-gray-100 pb-4">Urban comfort</p>
                         <div class="flex items-center justify-between">
-                            <span class="text-lg font-thin-200">$189</span>
-                            <button class="add-to-cart thin-border border-gray-800 py-2 px-6 text-sm tracking-widest transition-smooth hover:bg-gray-800 hover:text-white" data-name="Nova Sneaker" data-price="189" data-id="3">
+                            <span class="text-lg font-thin-200 text-gradient">$189</span>
+                            <button class="add-to-cart thin-border border-gray-800 py-2 px-6 text-sm tracking-widest transition-smooth hover:bg-gray-800 hover:text-white gradient-bg" data-name="Nova Sneaker" data-price="189" data-id="3">
                                 ADD TO CART
                             </button>
                         </div>
@@ -377,7 +539,7 @@
             
             <!-- View All Button -->
             <div class="text-center">
-                <a href="#" class="inline-block thin-border border-gray-800 py-3 px-10 text-sm tracking-widest transition-smooth hover:bg-gray-800 hover:text-white">
+                <a href="#" class="inline-block thin-border border-gray-800 py-3 px-10 text-sm tracking-widest transition-smooth hover:bg-gray-800 hover:text-white gradient-bg">
                     VIEW ALL PRODUCTS
                 </a>
             </div>
@@ -387,9 +549,7 @@
     <!-- Craftsmanship Section -->
     <section id="about" class="py-24 relative overflow-hidden">
         <!-- Background Pattern -->
-        <div class="absolute inset-0 opacity-5">
-            <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M0,0 L100,0 L100,100 L0,100 Z" fill="none" stroke="gray" stroke-width="0.5"/%3E%3C/svg%3E'); background-size: 50px 50px;"></div>
-        </div>
+        <div class="absolute inset-0 opacity-5 pattern-bg" style="animation-duration: 80s;"></div>
         
         <div class="container mx-auto px-6 md:px-12 relative z-10">
             <div class="flex flex-col md:flex-row items-center">
@@ -401,30 +561,30 @@
                         Our artisans dedicate over 200 hours to perfect each pair, ensuring unparalleled comfort, durability, and style.
                     </p>
                     <div class="space-y-6">
-                        <div class="flex items-start">
-                            <div class="thin-border border-gray-800 rounded-full w-8 h-8 flex items-center justify-center mr-4">
+                        <div class="flex items-start group">
+                            <div class="thin-border border-gray-800 rounded-full w-8 h-8 flex items-center justify-center mr-4 group-hover:gradient-bg group-hover:border-transparent transition-smooth">
                                 <span class="text-xs">01</span>
                             </div>
                             <div>
-                                <h4 class="font-thin-200 text-lg mb-2">Premium Materials</h4>
+                                <h4 class="font-thin-200 text-lg mb-2 group-hover:text-gradient transition-smooth">Premium Materials</h4>
                                 <p class="font-thin-200 text-gray-500 text-sm">Sourced from ethical suppliers worldwide</p>
                             </div>
                         </div>
-                        <div class="flex items-start">
-                            <div class="thin-border border-gray-800 rounded-full w-8 h-8 flex items-center justify-center mr-4">
+                        <div class="flex items-start group">
+                            <div class="thin-border border-gray-800 rounded-full w-8 h-8 flex items-center justify-center mr-4 group-hover:gradient-bg group-hover:border-transparent transition-smooth">
                                 <span class="text-xs">02</span>
                             </div>
                             <div>
-                                <h4 class="font-thin-200 text-lg mb-2">Handcrafted Details</h4>
+                                <h4 class="font-thin-200 text-lg mb-2 group-hover:text-gradient transition-smooth">Handcrafted Details</h4>
                                 <p class="font-thin-200 text-gray-500 text-sm">Every stitch placed with precision</p>
                             </div>
                         </div>
-                        <div class="flex items-start">
-                            <div class="thin-border border-gray-800 rounded-full w-8 h-8 flex items-center justify-center mr-4">
+                        <div class="flex items-start group">
+                            <div class="thin-border border-gray-800 rounded-full w-8 h-8 flex items-center justify-center mr-4 group-hover:gradient-bg group-hover:border-transparent transition-smooth">
                                 <span class="text-xs">03</span>
                             </div>
                             <div>
-                                <h4 class="font-thin-200 text-lg mb-2">Sustainable Practices</h4>
+                                <h4 class="font-thin-200 text-lg mb-2 group-hover:text-gradient transition-smooth">Sustainable Practices</h4>
                                 <p class="font-thin-200 text-gray-500 text-sm">Committed to environmental responsibility</p>
                             </div>
                         </div>
@@ -433,13 +593,13 @@
                 
                 <!-- Right Image -->
                 <div class="md:w-1/2">
-                    <div class="relative">
-                        <div class="image-zoom overflow-hidden h-[500px]">
+                    <div class="relative floating" style="animation-delay: 2s;">
+                        <div class="image-zoom overflow-hidden h-[500px] shimmer">
                             <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
                                  alt="Craftsmanship" class="w-full h-full object-cover">
                         </div>
-                        <div class="absolute -bottom-6 -right-6 bg-white p-8 thin-border border-gray-200 max-w-xs">
-                            <h4 class="font-thin-200 text-xl mb-2">Since 1987</h4>
+                        <div class="absolute -bottom-6 -right-6 bg-white p-8 thin-border border-gray-200 max-w-xs glass-card">
+                            <h4 class="font-thin-200 text-xl mb-2 text-gradient">Since 1987</h4>
                             <p class="font-thin-200 text-gray-500 text-sm">Three generations of shoemaking excellence</p>
                         </div>
                     </div>
@@ -449,21 +609,24 @@
     </section>
     
     <!-- Footer -->
-    <footer class="py-16 bg-gray-50 thin-border-top border-gray-200">
-        <div class="container mx-auto px-6 md:px-12">
+    <footer class="py-16 bg-gray-50 thin-border-top border-gray-200 relative overflow-hidden">
+        <!-- Background pattern -->
+        <div class="absolute inset-0 opacity-[0.03] pattern-bg" style="animation-duration: 100s;"></div>
+        
+        <div class="container mx-auto px-6 md:px-12 relative z-10">
             <div class="flex flex-col md:flex-row justify-between items-center">
                 <!-- Logo -->
                 <div class="mb-8 md:mb-0">
-                    <h1 class="font-thin-100 text-2xl tracking-widest">LUXE<span class="font-thin-200">STEP</span></h1>
+                    <h1 class="font-thin-100 text-2xl tracking-widest">LUXE<span class="font-thin-200 text-gradient">STEP</span></h1>
                     <p class="font-thin-200 text-gray-500 text-sm mt-2">Elevating every step</p>
                 </div>
                 
-                <!-- Newsletter -->
+                <!-- Newsletter with Striped Placeholder -->
                 <div class="mb-8 md:mb-0">
                     <p class="font-thin-200 text-sm mb-4">Subscribe for exclusive updates</p>
                     <div class="flex">
-                        <input type="email" placeholder="Your email" class="thin-border border-gray-300 py-3 px-4 w-64 text-sm focus:outline-none focus:border-gray-500">
-                        <button class="thin-border border-gray-800 bg-gray-800 text-white py-3 px-6 text-sm transition-smooth hover:bg-white hover:text-gray-800">
+                        <input type="email" placeholder="Your email" class="striped-placeholder thin-border border-gray-300 py-3 px-4 w-64 text-sm focus:outline-none focus:border-gray-500 bg-white">
+                        <button class="thin-border border-gray-800 bg-gray-800 text-white py-3 px-6 text-sm transition-smooth hover:bg-white hover:text-gray-800 gradient-bg">
                             SUBSCRIBE
                         </button>
                     </div>
@@ -471,13 +634,13 @@
                 
                 <!-- Social Links -->
                 <div class="flex space-x-6">
-                    <a href="#" class="thin-border border-gray-300 w-10 h-10 flex items-center justify-center transition-smooth hover:border-gray-800">
+                    <a href="#" class="thin-border border-gray-300 w-10 h-10 flex items-center justify-center transition-smooth hover:border-gray-800 hover:gradient-bg hover:text-white">
                         <i class="fab fa-instagram"></i>
                     </a>
-                    <a href="#" class="thin-border border-gray-300 w-10 h-10 flex items-center justify-center transition-smooth hover:border-gray-800">
+                    <a href="#" class="thin-border border-gray-300 w-10 h-10 flex items-center justify-center transition-smooth hover:border-gray-800 hover:gradient-bg hover:text-white">
                         <i class="fab fa-twitter"></i>
                     </a>
-                    <a href="#" class="thin-border border-gray-300 w-10 h-10 flex items-center justify-center transition-smooth hover:border-gray-800">
+                    <a href="#" class="thin-border border-gray-300 w-10 h-10 flex items-center justify-center transition-smooth hover:border-gray-800 hover:gradient-bg hover:text-white">
                         <i class="fab fa-pinterest"></i>
                     </a>
                 </div>
@@ -491,7 +654,7 @@
     </footer>
     
     <!-- Shopping Cart Sidebar -->
-    <div id="cartSidebar" class="fixed top-0 right-0 w-full md:w-96 h-full bg-white shadow-2xl z-50 transform translate-x-full transition-smooth overflow-y-auto">
+    <div id="cartSidebar" class="fixed top-0 right-0 w-full md:w-96 h-full bg-white shadow-2xl z-50 transform translate-x-full transition-smooth overflow-y-auto glass-card">
         <div class="p-8">
             <!-- Cart Header -->
             <div class="flex items-center justify-between mb-8 thin-border-bottom border-gray-200 pb-4">
@@ -509,12 +672,12 @@
             <div class="mb-8">
                 <div class="flex justify-between items-center thin-border-top border-gray-200 pt-4">
                     <span class="font-thin-200">Total</span>
-                    <span id="cartTotal" class="font-thin-200 text-xl">$0</span>
+                    <span id="cartTotal" class="font-thin-200 text-xl text-gradient">$0</span>
                 </div>
             </div>
             
             <!-- Checkout Button -->
-            <button class="w-full thin-border border-gray-800 bg-gray-800 text-white py-4 text-sm tracking-widest transition-smooth hover:bg-white hover:text-gray-800">
+            <button class="w-full thin-border border-gray-800 bg-gray-800 text-white py-4 text-sm tracking-widest transition-smooth hover:bg-white hover:text-gray-800 gradient-bg">
                 PROCEED TO CHECKOUT
             </button>
         </div>
@@ -537,6 +700,69 @@
                 document.getElementById('heroSubtitle').classList.remove('opacity-0', 'translate-y-10');
                 document.getElementById('heroButton').classList.remove('opacity-0', 'translate-y-10');
             }, 300);
+            
+            // Create particles for hero section
+            function createParticles() {
+                const container = document.getElementById('particles-container');
+                if (!container) return;
+                
+                // Create 30 particles
+                for (let i = 0; i < 30; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('particle');
+                    
+                    // Random properties
+                    const size = Math.random() * 6 + 2;
+                    const posX = Math.random() * 100;
+                    const posY = Math.random() * 100;
+                    const delay = Math.random() * 5;
+                    const duration = Math.random() * 10 + 10;
+                    const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#D4AF37'];
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    // Apply styles
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    particle.style.left = `${posX}%`;
+                    particle.style.top = `${posY}%`;
+                    particle.style.backgroundColor = color;
+                    particle.style.animation = `float ${duration}s ease-in-out infinite`;
+                    particle.style.animationDelay = `${delay}s`;
+                    
+                    container.appendChild(particle);
+                }
+            }
+            
+            // Custom cursor
+            const customCursor = document.querySelector('.custom-cursor');
+            const cursorDot = document.querySelector('.cursor-dot');
+            
+            if (customCursor && cursorDot) {
+                document.addEventListener('mousemove', (e) => {
+                    customCursor.style.left = `${e.clientX - 10}px`;
+                    customCursor.style.top = `${e.clientY - 10}px`;
+                    cursorDot.style.left = `${e.clientX - 2}px`;
+                    cursorDot.style.top = `${e.clientY - 2}px`;
+                });
+                
+                // Interactive elements cursor effect
+                const interactiveElements = document.querySelectorAll('a, button, .image-zoom, .add-to-cart');
+                
+                interactiveElements.forEach(el => {
+                    el.addEventListener('mouseenter', () => {
+                        customCursor.style.transform = 'scale(1.5)';
+                        customCursor.style.borderColor = 'var(--gold-primary)';
+                    });
+                    
+                    el.addEventListener('mouseleave', () => {
+                        customCursor.style.transform = 'scale(1)';
+                        customCursor.style.borderColor = 'rgba(212, 175, 55, 0.5)';
+                    });
+                });
+            }
+            
+            // Create particles on load
+            createParticles();
             
             // Navbar scroll effect
             let lastScrollTop = 0;
@@ -590,14 +816,15 @@
                         cartCountElement.classList.remove('cart-pulse');
                     }, 500);
                     
-                    // Button feedback
+                    // Button feedback with enhanced effect
                     const originalText = this.textContent;
+                    const originalClasses = this.className;
                     this.textContent = 'ADDED!';
-                    this.classList.add('bg-gray-800', 'text-white');
+                    this.classList.add('bg-gradient-to-r', 'from-green-400', 'to-blue-500', 'text-white');
                     
                     setTimeout(() => {
                         this.textContent = originalText;
-                        this.classList.remove('bg-gray-800', 'text-white');
+                        this.className = originalClasses;
                     }, 1500);
                 });
             });
@@ -629,8 +856,11 @@
                 // Update cart count
                 cartCountElement.textContent = cartCount;
                 
-                // Update cart total
+                // Update cart total with animation
+                cartTotalElement.classList.remove('text-gradient');
+                void cartTotalElement.offsetWidth; // Trigger reflow
                 cartTotalElement.textContent = '$' + cartTotal.toFixed(2);
+                cartTotalElement.classList.add('text-gradient');
                 
                 // Update cart items
                 if (cart.length === 0) {
@@ -641,18 +871,20 @@
                 let cartItemsHTML = '';
                 cart.forEach(item => {
                     cartItemsHTML += `
-                        <div class="flex items-center mb-6 pb-6 thin-border-bottom border-gray-100">
-                            <div class="w-20 h-20 bg-gray-100 mr-4"></div>
+                        <div class="flex items-center mb-6 pb-6 thin-border-bottom border-gray-100 transition-smooth hover:translate-x-2">
+                            <div class="w-20 h-20 bg-gradient-to-r from-gray-100 to-gray-200 mr-4 flex items-center justify-center">
+                                <span class="text-2xl">👟</span>
+                            </div>
                             <div class="flex-1">
                                 <h4 class="font-thin-200 text-sm mb-1">${item.name}</h4>
                                 <p class="font-thin-200 text-gray-500 text-xs mb-2">Size: 42</p>
                                 <div class="flex items-center justify-between">
                                     <div class="flex items-center">
-                                        <button class="text-xs px-2 py-1 thin-border border-gray-300" onclick="updateQuantity(${item.id}, -1)">-</button>
-                                        <span class="mx-3 text-sm">${item.quantity}</span>
-                                        <button class="text-xs px-2 py-1 thin-border border-gray-300" onclick="updateQuantity(${item.id}, 1)">+</button>
+                                        <button class="text-xs px-2 py-1 thin-border border-gray-300 hover:bg-gray-100" onclick="updateQuantity(${item.id}, -1)">-</button>
+                                        <span class="mx-3 text-sm font-medium">${item.quantity}</span>
+                                        <button class="text-xs px-2 py-1 thin-border border-gray-300 hover:bg-gray-100" onclick="updateQuantity(${item.id}, 1)">+</button>
                                     </div>
-                                    <span class="font-thin-200">$${(item.price * item.quantity).toFixed(2)}</span>
+                                    <span class="font-thin-200 text-gradient">$${(item.price * item.quantity).toFixed(2)}</span>
                                 </div>
                             </div>
                         </div>
@@ -723,20 +955,9 @@
                 });
             });
             
-            // Parallax effect on hero section
-            window.addEventListener('scroll', function() {
-                const scrolled = window.pageYOffset;
-                const hero = document.getElementById('hero');
-                const rate = scrolled * -0.5;
-                
-                if (hero && scrolled < hero.offsetHeight) {
-                    hero.style.transform = `translate3d(0, ${rate}px, 0)`;
-                }
-            });
-            
             // Initialize with navbar hidden
             navbar.classList.add('-translate-y-full');
         });
     </script>
 </body>
-  </html>
+    </html>
