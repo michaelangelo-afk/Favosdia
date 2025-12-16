@@ -3,960 +3,642 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LuxeStep | Premium Footwear</title>
+    <title>LuxeStep | Digital Artistry in Footwear</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    animation: {
-                        'pattern-slide': 'patternSlide 40s linear infinite',
-                        'stripe-move': 'stripeMove 1.5s linear infinite',
-                        'gradient-shift': 'gradientShift 3s ease infinite',
-                        'float': 'float 6s ease-in-out infinite',
-                        'pulse-slow': 'pulse 4s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        patternSlide: {
-                            'from': { backgroundPosition: '0 0' },
-                            'to': { backgroundPosition: '100px 100px' }
-                        },
-                        stripeMove: {
-                            '0%': { backgroundPosition: '0 0' },
-                            '100%': { backgroundPosition: '28.28px 0' }
-                        },
-                        gradientShift: {
-                            '0%, 100%': { backgroundPosition: '0% 50%' },
-                            '50%': { backgroundPosition: '100% 50%' }
-                        },
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-20px)' }
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- GSAP for advanced animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+    <!-- Lottie for complex vector animations -->
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
             --thin-border: 0.5px;
             --transition-smooth: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            --gold-primary: #D4AF37;
-            --gold-secondary: #F4E4C1;
-            --charcoal: #1A1A1A;
-            --off-white: #FAF9F6;
+            --charcoal: #0a0a0a;
+            --off-white: #fefcf6;
         }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
         html {
             font-family: 'Inter', sans-serif;
             scroll-behavior: smooth;
-        }
-        
-        body {
-            background-color: var(--off-white);
-            color: var(--charcoal);
-            overflow-x: hidden;
-        }
-        
-        /* Custom thin borders */
-        .thin-border {
-            border-width: var(--thin-border);
-        }
-        
-        .thin-border-bottom {
-            border-bottom-width: var(--thin-border);
-        }
-        
-        .thin-border-top {
-            border-top-width: var(--thin-border);
-        }
-        
-        /* Smooth transitions */
-        .transition-smooth {
-            transition: all var(--transition-smooth);
-        }
-        
-        .transition-slow {
-            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-        
-        /* Text with ultra-thin weight */
-        .font-thin-100 {
-            font-weight: 100;
-            letter-spacing: 0.05em;
-        }
-        
-        .font-thin-200 {
-            font-weight: 200;
-            letter-spacing: 0.03em;
-        }
-        
-        /* Glass morphism effect */
-        .glass-effect {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-        
-        /* Enhanced Glassmorphism for Hero */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 0.5px solid rgba(255, 255, 255, 0.2);
-            border-radius: 24px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-        }
-        
-        /* Underline animation */
-        .hover-underline {
-            position: relative;
-        }
-        
-        .hover-underline::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 0.5px;
-            bottom: -2px;
-            left: 0;
-            background-color: currentColor;
-            transition: width 0.4s ease;
-        }
-        
-        .hover-underline:hover::after {
-            width: 100%;
-        }
-        
-        /* Button fill effect */
-        .btn-fill {
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
-        }
-        
-        .btn-fill::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
             background: var(--charcoal);
-            transition: left 0.5s ease;
-            z-index: -1;
+            color: var(--off-white);
         }
-        
-        .btn-fill:hover::before {
-            left: 0;
+
+        .artistic-serif { font-family: 'Playfair Display', serif; }
+
+        /* === ARTISTIC FILTERS === */
+        .filter-watercolor {
+            filter: url(#watercolorFilter);
         }
-        
-        /* Image hover effect */
-        .image-zoom {
-            overflow: hidden;
+        .filter-pencil {
+            filter: url(#pencilSketchFilter);
         }
-        
-        .image-zoom img {
-            transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        .filter-glitch {
+            animation: glitchShift 0.3s infinite steps(2);
         }
-        
-        .image-zoom:hover img {
-            transform: scale(1.08);
+        @keyframes glitchShift {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
         }
-        
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        
-        ::-webkit-scrollbar-track {
-            background: #f1f1f1;
-        }
-        
-        ::-webkit-scrollbar-thumb {
-            background: #888;
-            border-radius: 3px;
-        }
-        
-        ::-webkit-scrollbar-thumb:hover {
-            background: #555;
-        }
-        
-        /* Animated SVG Pattern Background for Hero */
-        .pattern-bg {
-            background-color: #000000;
-            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d4af37' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
-            animation: patternSlide 40s linear infinite;
-        }
-        
-        /* Colorful Striped Placeholder Effect */
-        .striped-placeholder::placeholder {
-            background-image: linear-gradient(
+
+        /* === STRIPED TEXT & BACKGROUNDS === */
+        .text-striped {
+            background: repeating-linear-gradient(
                 45deg,
-                #ff6b6b 25%,
-                #4ecdc4 25%,
-                #4ecdc4 50%,
-                #ff6b6b 50%,
-                #ff6b6b 75%,
-                #4ecdc4 75%,
-                #4ecdc4 100%
+                #FF6B6B,
+                #FF6B6B 10px,
+                #4ECDC4 10px,
+                #4ECDC4 20px,
+                #45B7D1 20px,
+                #45B7D1 30px
             );
-            background-size: 28.28px 28.28px;
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            animation: stripeMove 1.5s linear infinite;
-            font-weight: 600;
+            background-size: 200% 200%;
+            animation: stripeMove 4s linear infinite;
         }
-        
-        /* Gradient text effect */
-        .text-gradient {
-            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #ff6b6b);
-            background-size: 300% 100%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            animation: gradientShift 3s ease infinite;
-        }
-        
-        /* Animated background gradient */
-        .gradient-bg {
-            background: linear-gradient(-45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
-            background-size: 300% 300%;
-            animation: gradientShift 8s ease infinite;
-        }
-        
-        /* Floating animation */
-        .floating {
-            animation: float 6s ease-in-out infinite;
-        }
-        
-        /* Particle effects */
-        .particle {
-            position: absolute;
-            border-radius: 50%;
-            pointer-events: none;
-            opacity: 0.4;
-        }
-        
-        /* Shimmer effect for product cards */
-        .shimmer {
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .shimmer::after {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(
-                to right,
-                rgba(255, 255, 255, 0) 0%,
-                rgba(255, 255, 255, 0.1) 50%,
-                rgba(255, 255, 255, 0) 100%
+        .bg-striped-animated {
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 107, 107, 0.05) 10px,
+                rgba(78, 205, 196, 0.05) 20px,
+                transparent 20px,
+                transparent 30px
             );
-            transform: rotate(30deg);
-            animation: shimmer 3s infinite;
+            background-size: 200% 200%;
+            animation: stripeMove 20s linear infinite;
         }
-        
-        @keyframes shimmer {
-            0% { transform: translateX(-100%) rotate(30deg); }
-            100% { transform: translateX(100%) rotate(30deg); }
+        @keyframes stripeMove {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
         }
-        
-        /* Morphing shape */
-        .morphing-shape {
-            animation: morph 8s ease-in-out infinite;
-            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+
+        /* === CANVAS-LIKE CONTAINERS === */
+        .canvas-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 0.5px solid rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            box-shadow: 
+                0 4px 30px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
         }
-        
-        @keyframes morph {
-            0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
-            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
-            100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+
+        /* === INTERACTIVE CURSOR === */
+        .cursor-dot { 
+            width: 8px; height: 8px; 
+            background: #FF6B6B; 
+            border-radius: 50%; 
+            position: fixed; 
+            pointer-events: none; 
+            z-index: 9999; 
+            mix-blend-mode: difference;
         }
-        
-        /* Custom cursor */
-        .custom-cursor {
-            width: 20px;
-            height: 20px;
-            border: 1px solid rgba(212, 175, 55, 0.5);
-            border-radius: 50%;
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-            transition: transform 0.2s;
+        .cursor-ring { 
+            width: 40px; height: 40px; 
+            border: 1px solid #4ECDC4; 
+            border-radius: 50%; 
+            position: fixed; 
+            pointer-events: none; 
+            z-index: 9998; 
+            mix-blend-mode: difference;
+            transition: transform 0.1s ease-out;
         }
-        
-        .cursor-dot {
-            width: 4px;
-            height: 4px;
-            background-color: var(--gold-primary);
-            border-radius: 50%;
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
+
+        /* === SCROLL-TRIGGERED FADE === */
+        .scroll-fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
         }
-        
-        /* Number counter animation */
-        @keyframes countUp {
-            from { transform: translateY(10px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
+        .scroll-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
-        
-        .count-up {
-            animation: countUp 0.6s ease forwards;
-        }
-        
-        /* Loading animation for cart */
-        @keyframes cartPulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-            100% { transform: scale(1); }
-        }
-        
-        .cart-pulse {
-            animation: cartPulse 0.5s ease;
-        }
+
+        /* Hide SVG filters visually but keep them functional */
+        .svg-filters { position: absolute; width: 0; height: 0; }
     </style>
 </head>
-<body class="antialiased">
-    <!-- Custom Cursor -->
-    <div class="custom-cursor hidden md:block"></div>
-    <div class="cursor-dot hidden md:block"></div>
-    
-    <!-- Navigation -->
-    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 py-5 transition-smooth transform -translate-y-full">
-        <div class="container mx-auto px-6 md:px-12">
-            <div class="flex items-center justify-between thin-border-bottom border-gray-300 border-opacity-20 pb-4">
-                <!-- Logo -->
-                <div class="flex items-center">
-                    <h1 class="font-thin-100 text-2xl tracking-widest">LUXE<span class="font-thin-200 text-gradient">STEP</span></h1>
-                </div>
-                
-                <!-- Desktop Menu -->
-                <div class="hidden md:flex items-center space-x-10">
-                    <a href="#hero" class="text-sm font-thin-200 hover-underline transition-smooth">Home</a>
-                    <a href="#collections" class="text-sm font-thin-200 hover-underline transition-smooth">Collections</a>
-                    <a href="#featured" class="text-sm font-thin-200 hover-underline transition-smooth">Featured</a>
-                    <a href="#about" class="text-sm font-thin-200 hover-underline transition-smooth">Craftsmanship</a>
-                </div>
-                
-                <!-- Cart & Search -->
-                <div class="flex items-center space-x-6">
-                    <button class="relative hover:scale-110 transition-transform" id="cartButton">
-                        <i class="fas fa-shopping-bag text-lg"></i>
-                        <span id="cartCount" class="absolute -top-2 -right-2 bg-white text-black text-xs w-5 h-5 flex items-center justify-center rounded-full thin-border border-gray-800">0</span>
-                    </button>
-                    <button class="md:hidden">
-                        <i class="fas fa-bars text-lg"></i>
-                    </button>
-                </div>
+<body class="antialiased overflow-x-hidden bg-striped-animated">
+
+    <!-- Hidden SVG Filters for Artistic Effects -->
+    <svg class="svg-filters">
+        <defs>
+            <!-- Watercolor Filter -->
+            <filter id="watercolorFilter">
+                <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" result="noise"/>
+                <feColorMatrix in="noise" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -10" result="coloredNoise"/>
+                <feBlend in="SourceGraphic" in2="coloredNoise" mode="soft-light"/>
+            </filter>
+            <!-- Pencil Sketch Filter -->
+            <filter id="pencilSketchFilter">
+                <feColorMatrix type="matrix" values="0.6 0.3 0.1 0 0  0.6 0.3 0.1 0 0  0.6 0.3 0.1 0 0  0 0 0 1 0"/>
+                <feConvolveMatrix order="3" kernelMatrix="-1 -1 -1  -1 8 -1  -1 -1 -1"/>
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- Interactive Cursor Elements -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+
+    <!-- Navigation as Artistic Element -->
+    <nav id="artNav" class="fixed top-0 w-full z-50 py-6 px-8 mix-blend-difference">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-3xl artistic-serif font-bold text-striped tracking-tighter">LUXE<span class="font-thin">/STEP</span></h1>
+            <div class="hidden md:flex space-x-10">
+                <a href="#hero" class="text-sm uppercase tracking-widest hover:text-striped transition-all duration-300">Gallery</a>
+                <a href="#showcase" class="text-sm uppercase tracking-widest hover:text-striped transition-all duration-300">Exhibit</a>
+                <a href="#atelier" class="text-sm uppercase tracking-widest hover:text-striped transition-all duration-300">Atelier</a>
+                <button id="cartButton" class="text-sm uppercase tracking-widest relative">
+                    <span class="relative">Cart</span>
+                    <span id="cartCount" class="absolute -top-3 -right-3 bg-white text-black text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
             </div>
+            <button class="md:hidden text-2xl">☰</button>
         </div>
     </nav>
-    
-    <!-- Hero Section with Pattern Background -->
-    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <!-- Animated Pattern Background -->
-        <div class="absolute inset-0 z-0 pattern-bg">
-            <!-- Gradient overlay -->
-            <div class="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black opacity-40"></div>
-            <!-- Floating particles -->
-            <div id="particles-container" class="absolute inset-0"></div>
+
+    <!-- Hero Section: The Digital Canvas -->
+    <section id="hero" class="min-h-screen relative flex items-center justify-center overflow-hidden">
+        <!-- Animated Gradient Background -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-br from-black via-purple-900/20 to-cyan-900/10"></div>
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"></div>
         </div>
-        
-        <!-- Hero Content with Glassmorphism -->
-        <div class="relative z-20 container mx-auto px-6 md:px-12 text-center">
-            <div class="max-w-4xl mx-auto glass-card py-16 px-8 md:px-16">
-                <div class="mb-8 overflow-hidden">
-                    <h2 class="font-thin-100 text-5xl md:text-7xl tracking-wider mb-4 opacity-0 transform translate-y-10 transition-slow" id="heroTitle">Craftsmanship<span class="block text-xl md:text-2xl font-thin-200 mt-4 floating">Redefined</span></h2>
-                </div>
-                
-                <div class="mb-12 overflow-hidden">
-                    <p class="font-thin-200 text-lg md:text-xl max-w-2xl mx-auto opacity-0 transform translate-y-10 transition-slow delay-300" id="heroSubtitle">Where <span class="text-gradient font-medium">timeless design</span> meets contemporary elegance. Each pair tells a story of meticulous craftsmanship.</p>
-                </div>
-                
-                <div class="overflow-hidden">
-                    <button class="btn-fill thin-border border-white text-white py-4 px-12 text-sm tracking-widest font-thin-200 opacity-0 transform translate-y-10 transition-slow delay-500 gradient-bg" id="heroButton">
-                        <span class="relative z-10">EXPLORE COLLECTIONS</span>
-                    </button>
-                </div>
+
+        <!-- Central Artistic Composition -->
+        <div class="relative z-20 text-center container mx-auto px-6">
+            <!-- Animated Title -->
+            <h2 id="artTitle" class="text-7xl md:text-9xl artistic-serif font-bold mb-6">
+                <span class="block text-striped">FORM</span>
+                <span class="block text-4xl md:text-6xl font-thin mt-4 tracking-widest">&</span>
+                <span class="block text-striped mt-2">MOVEMENT</span>
+            </h2>
+            
+            <!-- Animated Subtitle with Lottie -->
+            <div class="flex justify-center items-center my-12">
+                <lottie-player
+                    src="https://assets10.lottiefiles.com/packages/lf20_gn0tojcq.json"
+                    background="transparent"
+                    speed="0.8"
+                    style="width: 100px; height: 100px;"
+                    loop
+                    autoplay>
+                </lottie-player>
+                <p id="artSubtitle" class="text-xl md:text-2xl max-w-2xl mx-6 canvas-card p-6">
+                    Where every stitch is a brushstroke, every sole a statement. Step into wearable art.
+                </p>
+                <lottie-player
+                    src="https://assets10.lottiefiles.com/packages/lf20_gn0tojcq.json"
+                    background="transparent"
+                    speed="0.8"
+                    style="width: 100px; height: 100px; transform: scaleX(-1);"
+                    loop
+                    autoplay>
+                </lottie-player>
             </div>
+
+            <!-- Interactive CTA -->
+            <button id="exploreBtn" class="mt-12 px-12 py-4 text-lg uppercase tracking-widest canvas-card border border-white/20 group overflow-hidden relative">
+                <span class="relative z-10 group-hover:text-black transition-colors duration-500">EXPLORE THE COLLECTION</span>
+                <div class="absolute inset-0 bg-gradient-to-r from-cyan-500/0 via-cyan-500 to-purple-500/0 translate-x-full group-hover:translate-x-0 transition-transform duration-700"></div>
+            </button>
         </div>
-        
-        <!-- Scroll Indicator -->
-        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20">
+
+        <!-- Scroll Indicator as Artistic Element -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2">
             <div class="flex flex-col items-center">
-                <span class="font-thin-200 text-xs tracking-widest mb-2">SCROLL</span>
-                <div class="h-16 thin-border border-white border-opacity-30 rounded-full overflow-hidden">
-                    <div class="h-16 w-px bg-white mx-auto animate-bounce"></div>
-                </div>
+                <div class="h-20 w-px bg-gradient-to-t from-white/50 to-transparent"></div>
+                <span class="text-xs mt-4 tracking-widest uppercase opacity-70">SCROLL TO DISCOVER</span>
             </div>
         </div>
-        
-        <!-- Animated decorative shape -->
-        <div class="absolute top-1/4 right-10 w-64 h-64 morphing-shape gradient-bg opacity-10 hidden md:block"></div>
-        <div class="absolute bottom-1/4 left-10 w-48 h-48 morphing-shape gradient-bg opacity-10 hidden md:block" style="animation-delay: -4s;"></div>
     </section>
-    
-    <!-- Collections Section -->
-    <section id="collections" class="py-24 relative">
-        <div class="container mx-auto px-6 md:px-12">
-            <!-- Section Header -->
-            <div class="text-center mb-16">
-                <h3 class="font-thin-100 text-4xl md:text-5xl tracking-widest mb-6">Collections</h3>
-                <p class="font-thin-200 text-gray-600 max-w-2xl mx-auto thin-border-bottom border-gray-200 pb-8">Curated selections for every occasion, designed with precision and passion.</p>
+
+    <!-- Product Showcase: The Moving Exhibit -->
+    <section id="showcase" class="py-32 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20">
+                <h3 class="text-5xl md:text-7xl artistic-serif mb-6 scroll-fade">THE <span class="text-striped">EXHIBIT</span></h3>
+                <p class="text-xl opacity-80 max-w-3xl mx-auto scroll-fade">A curated selection where design transcends function. Each piece is part of a limited series.</p>
             </div>
-            
-            <!-- Collection Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4">
-                <!-- Collection 1 -->
-                <div class="image-zoom group relative overflow-hidden h-96 md:h-[500px] cursor-pointer shimmer">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60 z-10"></div>
-                    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2012&q=80" 
-                         alt="Athletic Collection" class="w-full h-full object-cover">
-                    <div class="absolute bottom-0 left-0 p-8 z-20 transition-smooth transform translate-y-4 group-hover:translate-y-0">
-                        <h4 class="font-thin-200 text-2xl mb-2 text-white">Athletic</h4>
-                        <p class="font-thin-200 text-sm text-gray-300 mb-4">Performance meets style</p>
-                        <span class="text-white text-xs tracking-widest thin-border border-white border-opacity-50 py-2 px-6 inline-block">View Collection</span>
-                    </div>
-                </div>
-                
-                <!-- Collection 2 -->
-                <div class="image-zoom group relative overflow-hidden h-96 md:h-[500px] cursor-pointer mt-8 md:mt-16 shimmer">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60 z-10"></div>
-                    <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1964&q=80" 
-                         alt="Formal Collection" class="w-full h-full object-cover">
-                    <div class="absolute bottom-0 left-0 p-8 z-20 transition-smooth transform translate-y-4 group-hover:translate-y-0">
-                        <h4 class="font-thin-200 text-2xl mb-2 text-white">Formal</h4>
-                        <p class="font-thin-200 text-sm text-gray-300 mb-4">Elegance redefined</p>
-                        <span class="text-white text-xs tracking-widest thin-border border-white border-opacity-50 py-2 px-6 inline-block">View Collection</span>
-                    </div>
-                </div>
-                
-                <!-- Collection 3 -->
-                <div class="image-zoom group relative overflow-hidden h-96 md:h-[500px] cursor-pointer shimmer">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60 z-10"></div>
-                    <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1964&q=80" 
-                         alt="Casual Collection" class="w-full h-full object-cover">
-                    <div class="absolute bottom-0 left-0 p-8 z-20 transition-smooth transform translate-y-4 group-hover:translate-y-0">
-                        <h4 class="font-thin-200 text-2xl mb-2 text-white">Casual</h4>
-                        <p class="font-thin-200 text-sm text-gray-300 mb-4">Everyday sophistication</p>
-                        <span class="text-white text-xs tracking-widest thin-border border-white border-opacity-50 py-2 px-6 inline-block">View Collection</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Decorative thin line -->
-        <div class="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
-    </section>
-    
-    <!-- Featured Products -->
-    <section id="featured" class="py-24 bg-white relative overflow-hidden">
-        <!-- Background pattern -->
-        <div class="absolute inset-0 opacity-[0.02] pattern-bg" style="animation-duration: 60s;"></div>
-        
-        <div class="container mx-auto px-6 md:px-12 relative z-10">
-            <!-- Section Header -->
-            <div class="text-center mb-16">
-                <h3 class="font-thin-100 text-4xl md:text-5xl tracking-widest mb-6">Featured</h3>
-                <p class="font-thin-200 text-gray-600 max-w-2xl mx-auto">Signature pieces that define our craftsmanship</p>
-            </div>
-            
-            <!-- Products Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 mb-16">
-                <!-- Product 1 -->
-                <div class="group relative">
-                    <div class="image-zoom overflow-hidden mb-6 h-80 relative shimmer">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent z-10"></div>
-                        <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1925&q=80" 
-                             alt="Aether Runner" class="w-full h-full object-cover">
+
+            <!-- Artistic Product Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Product 1 with Filter Effect -->
+                <div class="group scroll-fade">
+                    <div class="overflow-hidden mb-6 h-[500px] relative filter-watercolor">
+                        <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&auto=format&fit=crop&w=1925&q=80" 
+                             alt="Aether Runner" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                     </div>
                     <div class="text-center">
-                        <h4 class="font-thin-200 text-xl mb-2">Aether Runner</h4>
-                        <p class="font-thin-200 text-gray-500 text-sm mb-4 thin-border-bottom border-gray-100 pb-4">Lightweight performance</p>
+                        <h4 class="text-2xl artistic-serif mb-2 group-hover:text-striped transition-all duration-500">"AETHER RUNNER"</h4>
+                        <p class="text-sm uppercase tracking-widest opacity-70 mb-4">SERIES NO. 01</p>
                         <div class="flex items-center justify-between">
-                            <span class="text-lg font-thin-200 text-gradient">$249</span>
-                            <button class="add-to-cart thin-border border-gray-800 py-2 px-6 text-sm tracking-widest transition-smooth hover:bg-gray-800 hover:text-white gradient-bg" data-name="Aether Runner" data-price="249" data-id="1">
-                                ADD TO CART
+                            <span class="text-2xl font-light text-striped">$249</span>
+                            <button class="add-to-cart border border-white/30 px-6 py-2 text-sm tracking-widest hover:bg-white hover:text-black transition-all duration-300" 
+                                    data-name="Aether Runner" data-price="249" data-id="1">
+                                ACQUIRE
                             </button>
                         </div>
                     </div>
                 </div>
-                
-                <!-- Product 2 -->
-                <div class="group relative">
-                    <div class="image-zoom overflow-hidden mb-6 h-80 relative shimmer">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent z-10"></div>
-                        <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1927&q=80" 
-                             alt="Velox Classic" class="w-full h-full object-cover">
+
+                <!-- Product 2 with Glitch Effect -->
+                <div class="group scroll-fade" style="animation-delay: 0.2s;">
+                    <div class="overflow-hidden mb-6 h-[500px] relative">
+                        <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1927&q=80" 
+                             alt="Velox Classic" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 filter-glitch opacity-0 group-hover:opacity-30 transition-opacity duration-500"></div>
                     </div>
                     <div class="text-center">
-                        <h4 class="font-thin-200 text-xl mb-2">Velox Classic</h4>
-                        <p class="font-thin-200 text-gray-500 text-sm mb-4 thin-border-bottom border-gray-100 pb-4">Timeless leather design</p>
+                        <h4 class="text-2xl artistic-serif mb-2 group-hover:text-striped transition-all duration-500">"VELOX CLASSIC"</h4>
+                        <p class="text-sm uppercase tracking-widest opacity-70 mb-4">SERIES NO. 02</p>
                         <div class="flex items-center justify-between">
-                            <span class="text-lg font-thin-200 text-gradient">$319</span>
-                            <button class="add-to-cart thin-border border-gray-800 py-2 px-6 text-sm tracking-widest transition-smooth hover:bg-gray-800 hover:text-white gradient-bg" data-name="Velox Classic" data-price="319" data-id="2">
-                                ADD TO CART
+                            <span class="text-2xl font-light text-striped">$319</span>
+                            <button class="add-to-cart border border-white/30 px-6 py-2 text-sm tracking-widest hover:bg-white hover:text-black transition-all duration-300" 
+                                    data-name="Velox Classic" data-price="319" data-id="2">
+                                ACQUIRE
                             </button>
                         </div>
                     </div>
                 </div>
-                
-                <!-- Product 3 -->
-                <div class="group relative">
-                    <div class="image-zoom overflow-hidden mb-6 h-80 relative shimmer">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent z-10"></div>
-                        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1964&q=80" 
-                             alt="Nova Sneaker" class="w-full h-full object-cover">
+
+                <!-- Product 3 with Pencil Filter -->
+                <div class="group scroll-fade" style="animation-delay: 0.4s;">
+                    <div class="overflow-hidden mb-6 h-[500px] relative filter-pencil">
+                        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1964&q=80" 
+                             alt="Nova Sneaker" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
                     </div>
                     <div class="text-center">
-                        <h4 class="font-thin-200 text-xl mb-2">Nova Sneaker</h4>
-                        <p class="font-thin-200 text-gray-500 text-sm mb-4 thin-border-bottom border-gray-100 pb-4">Urban comfort</p>
+                        <h4 class="text-2xl artistic-serif mb-2 group-hover:text-striped transition-all duration-500">"NOVA SNEAKER"</h4>
+                        <p class="text-sm uppercase tracking-widest opacity-70 mb-4">SERIES NO. 03</p>
                         <div class="flex items-center justify-between">
-                            <span class="text-lg font-thin-200 text-gradient">$189</span>
-                            <button class="add-to-cart thin-border border-gray-800 py-2 px-6 text-sm tracking-widest transition-smooth hover:bg-gray-800 hover:text-white gradient-bg" data-name="Nova Sneaker" data-price="189" data-id="3">
-                                ADD TO CART
+                            <span class="text-2xl font-light text-striped">$189</span>
+                            <button class="add-to-cart border border-white/30 px-6 py-2 text-sm tracking-widest hover:bg-white hover:text-black transition-all duration-300" 
+                                    data-name="Nova Sneaker" data-price="189" data-id="3">
+                                ACQUIRE
                             </button>
                         </div>
                     </div>
                 </div>
             </div>
-            
-            <!-- View All Button -->
-            <div class="text-center">
-                <a href="#" class="inline-block thin-border border-gray-800 py-3 px-10 text-sm tracking-widest transition-smooth hover:bg-gray-800 hover:text-white gradient-bg">
-                    VIEW ALL PRODUCTS
-                </a>
-            </div>
         </div>
     </section>
-    
-    <!-- Craftsmanship Section -->
-    <section id="about" class="py-24 relative overflow-hidden">
-        <!-- Background Pattern -->
-        <div class="absolute inset-0 opacity-5 pattern-bg" style="animation-duration: 80s;"></div>
-        
-        <div class="container mx-auto px-6 md:px-12 relative z-10">
+
+    <!-- Atelier Section: The Creative Process -->
+    <section id="atelier" class="py-32 relative overflow-hidden">
+        <!-- Animated Background Pattern -->
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute inset-0" style="
+                background-image: 
+                    radial-gradient(circle at 25% 25%, #FF6B6B 2px, transparent 2px),
+                    radial-gradient(circle at 75% 75%, #4ECDC4 2px, transparent 2px);
+                background-size: 60px 60px;
+                animation: patternFloat 40s linear infinite;
+            "></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
             <div class="flex flex-col md:flex-row items-center">
-                <!-- Left Content -->
                 <div class="md:w-1/2 mb-12 md:mb-0 md:pr-12">
-                    <h3 class="font-thin-100 text-4xl md:text-5xl tracking-widest mb-8">The <span class="text-gradient">Art</span> of Shoemaking</h3>
-                    <p class="font-thin-200 text-gray-600 mb-8 leading-relaxed">
-                        Each LuxeStep creation begins with a vision of elegance and ends with a masterpiece of craftsmanship. 
-                        Our artisans dedicate over 200 hours to perfect each pair, ensuring unparalleled comfort, durability, and style.
+                    <h3 class="text-5xl md:text-7xl artistic-serif mb-8 scroll-fade">THE <span class="text-striped">ATELIER</span></h3>
+                    <p class="text-lg opacity-90 mb-10 leading-relaxed scroll-fade" style="animation-delay: 0.1s;">
+                        Our process is a dialogue between traditional craftsmanship and digital innovation. 
+                        Each piece begins as a data sculpture before becoming tactile reality.
                     </p>
-                    <div class="space-y-6">
-                        <div class="flex items-start group">
-                            <div class="thin-border border-gray-800 rounded-full w-8 h-8 flex items-center justify-center mr-4 group-hover:gradient-bg group-hover:border-transparent transition-smooth">
-                                <span class="text-xs">01</span>
+                    
+                    <!-- Animated Process Steps -->
+                    <div class="space-y-8">
+                        <div class="flex items-start scroll-fade" style="animation-delay: 0.2s;">
+                            <div class="border border-white/20 rounded-full w-10 h-10 flex items-center justify-center mr-4 mt-1">
+                                <span class="text-striped font-bold">01</span>
                             </div>
                             <div>
-                                <h4 class="font-thin-200 text-lg mb-2 group-hover:text-gradient transition-smooth">Premium Materials</h4>
-                                <p class="font-thin-200 text-gray-500 text-sm">Sourced from ethical suppliers worldwide</p>
+                                <h4 class="text-xl artistic-serif mb-2">DIGITAL SCULPTING</h4>
+                                <p class="opacity-70">Forms are crafted in virtual space using algorithmic design principles.</p>
                             </div>
                         </div>
-                        <div class="flex items-start group">
-                            <div class="thin-border border-gray-800 rounded-full w-8 h-8 flex items-center justify-center mr-4 group-hover:gradient-bg group-hover:border-transparent transition-smooth">
-                                <span class="text-xs">02</span>
+                        <div class="flex items-start scroll-fade" style="animation-delay: 0.3s;">
+                            <div class="border border-white/20 rounded-full w-10 h-10 flex items-center justify-center mr-4 mt-1">
+                                <span class="text-striped font-bold">02</span>
                             </div>
                             <div>
-                                <h4 class="font-thin-200 text-lg mb-2 group-hover:text-gradient transition-smooth">Handcrafted Details</h4>
-                                <p class="font-thin-200 text-gray-500 text-sm">Every stitch placed with precision</p>
+                                <h4 class="text-xl artistic-serif mb-2">MATERIAL ALCHESTRY</h4>
+                                <p class="opacity-70">Sustainable composites are engineered for aesthetic and performance.</p>
                             </div>
                         </div>
-                        <div class="flex items-start group">
-                            <div class="thin-border border-gray-800 rounded-full w-8 h-8 flex items-center justify-center mr-4 group-hover:gradient-bg group-hover:border-transparent transition-smooth">
-                                <span class="text-xs">03</span>
+                        <div class="flex items-start scroll-fade" style="animation-delay: 0.4s;">
+                            <div class="border border-white/20 rounded-full w-10 h-10 flex items-center justify-center mr-4 mt-1">
+                                <span class="text-striped font-bold">03</span>
                             </div>
                             <div>
-                                <h4 class="font-thin-200 text-lg mb-2 group-hover:text-gradient transition-smooth">Sustainable Practices</h4>
-                                <p class="font-thin-200 text-gray-500 text-sm">Committed to environmental responsibility</p>
+                                <h4 class="text-xl artistic-serif mb-2">HAND-ASSEMBLY</h4>
+                                <p class="opacity-70">Master artisans bring the digital vision into physical form.</p>
                             </div>
                         </div>
                     </div>
                 </div>
                 
-                <!-- Right Image -->
+                <!-- Animated Visual -->
                 <div class="md:w-1/2">
-                    <div class="relative floating" style="animation-delay: 2s;">
-                        <div class="image-zoom overflow-hidden h-[500px] shimmer">
-                            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
-                                 alt="Craftsmanship" class="w-full h-full object-cover">
-                        </div>
-                        <div class="absolute -bottom-6 -right-6 bg-white p-8 thin-border border-gray-200 max-w-xs glass-card">
-                            <h4 class="font-thin-200 text-xl mb-2 text-gradient">Since 1987</h4>
-                            <p class="font-thin-200 text-gray-500 text-sm">Three generations of shoemaking excellence</p>
-                        </div>
+                    <div class="relative h-[500px] canvas-card overflow-hidden">
+                        <lottie-player
+                            src="https://assets1.lottiefiles.com/packages/lf20_obhph3sh.json"
+                            background="transparent"
+                            speed="1"
+                            style="width: 100%; height: 100%;"
+                            loop
+                            autoplay>
+                        </lottie-player>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-    
-    <!-- Footer -->
-    <footer class="py-16 bg-gray-50 thin-border-top border-gray-200 relative overflow-hidden">
-        <!-- Background pattern -->
-        <div class="absolute inset-0 opacity-[0.03] pattern-bg" style="animation-duration: 100s;"></div>
-        
-        <div class="container mx-auto px-6 md:px-12 relative z-10">
-            <div class="flex flex-col md:flex-row justify-between items-center">
-                <!-- Logo -->
-                <div class="mb-8 md:mb-0">
-                    <h1 class="font-thin-100 text-2xl tracking-widest">LUXE<span class="font-thin-200 text-gradient">STEP</span></h1>
-                    <p class="font-thin-200 text-gray-500 text-sm mt-2">Elevating every step</p>
-                </div>
+
+    <!-- Artistic Footer -->
+    <footer class="py-20 border-t border-white/10 relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <h1 class="text-4xl artistic-serif font-bold mb-6 text-striped">LUXE/STEP</h1>
+                <p class="opacity-70 max-w-md mx-auto mb-10">Footwear as digital canvas. Experience as art form.</p>
                 
-                <!-- Newsletter with Striped Placeholder -->
-                <div class="mb-8 md:mb-0">
-                    <p class="font-thin-200 text-sm mb-4">Subscribe for exclusive updates</p>
+                <!-- Newsletter with Enhanced Striped Placeholder -->
+                <div class="max-w-md mx-auto mb-12">
                     <div class="flex">
-                        <input type="email" placeholder="Your email" class="striped-placeholder thin-border border-gray-300 py-3 px-4 w-64 text-sm focus:outline-none focus:border-gray-500 bg-white">
-                        <button class="thin-border border-gray-800 bg-gray-800 text-white py-3 px-6 text-sm transition-smooth hover:bg-white hover:text-gray-800 gradient-bg">
+                        <input type="email" placeholder="ENTER YOUR EMAIL FOR ART UPDATES" 
+                               class="flex-grow bg-black/30 border border-white/20 py-4 px-6 placeholder:text-striped placeholder:opacity-70 placeholder:tracking-widest placeholder:text-sm focus:outline-none focus:border-white/40">
+                        <button class="bg-white text-black py-4 px-8 font-medium tracking-widest hover:bg-white/90 transition-colors">
                             SUBSCRIBE
                         </button>
                     </div>
                 </div>
                 
-                <!-- Social Links -->
-                <div class="flex space-x-6">
-                    <a href="#" class="thin-border border-gray-300 w-10 h-10 flex items-center justify-center transition-smooth hover:border-gray-800 hover:gradient-bg hover:text-white">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="#" class="thin-border border-gray-300 w-10 h-10 flex items-center justify-center transition-smooth hover:border-gray-800 hover:gradient-bg hover:text-white">
-                        <i class="fab fa-twitter"></i>
-                    </a>
-                    <a href="#" class="thin-border border-gray-300 w-10 h-10 flex items-center justify-center transition-smooth hover:border-gray-800 hover:gradient-bg hover:text-white">
-                        <i class="fab fa-pinterest"></i>
-                    </a>
-                </div>
-            </div>
-            
-            <!-- Copyright -->
-            <div class="text-center mt-16 pt-8 thin-border-top border-gray-200">
-                <p class="font-thin-200 text-gray-500 text-sm">© 2023 LuxeStep. All rights reserved.</p>
+                <p class="text-sm opacity-50 tracking-widest">© 2023 LUXE/STEP — DIGITAL WEARABLE ART</p>
             </div>
         </div>
     </footer>
-    
-    <!-- Shopping Cart Sidebar -->
-    <div id="cartSidebar" class="fixed top-0 right-0 w-full md:w-96 h-full bg-white shadow-2xl z-50 transform translate-x-full transition-smooth overflow-y-auto glass-card">
-        <div class="p-8">
-            <!-- Cart Header -->
-            <div class="flex items-center justify-between mb-8 thin-border-bottom border-gray-200 pb-4">
-                <h3 class="font-thin-200 text-2xl">Your Cart</h3>
-                <button id="closeCart" class="text-2xl">&times;</button>
+
+    <!-- Cart Sidebar (Simplified for Art Focus) -->
+    <div id="cartSidebar" class="fixed top-0 right-0 w-full md:w-96 h-full bg-black/95 backdrop-blur-lg z-50 transform translate-x-full transition-transform duration-500 border-l border-white/10 p-8 overflow-y-auto">
+        <div class="flex justify-between items-center mb-10">
+            <h3 class="text-2xl artistic-serif">ACQUISITIONS</h3>
+            <button id="closeCart" class="text-3xl">&times;</button>
+        </div>
+        <div id="cartItems" class="mb-8">
+            <p class="text-center opacity-50 py-12">Your collection is currently empty.</p>
+        </div>
+        <div class="border-t border-white/20 pt-6">
+            <div class="flex justify-between text-xl mb-8">
+                <span>TOTAL</span>
+                <span id="cartTotal" class="text-striped font-bold">$0</span>
             </div>
-            
-            <!-- Cart Items -->
-            <div id="cartItems" class="mb-8">
-                <!-- Cart items will be dynamically added here -->
-                <p class="font-thin-200 text-gray-500 text-center py-8">Your cart is empty</p>
-            </div>
-            
-            <!-- Cart Total -->
-            <div class="mb-8">
-                <div class="flex justify-between items-center thin-border-top border-gray-200 pt-4">
-                    <span class="font-thin-200">Total</span>
-                    <span id="cartTotal" class="font-thin-200 text-xl text-gradient">$0</span>
-                </div>
-            </div>
-            
-            <!-- Checkout Button -->
-            <button class="w-full thin-border border-gray-800 bg-gray-800 text-white py-4 text-sm tracking-widest transition-smooth hover:bg-white hover:text-gray-800 gradient-bg">
-                PROCEED TO CHECKOUT
+            <button class="w-full bg-white text-black py-4 font-medium tracking-widest hover:bg-white/90 transition-colors">
+                PROCEED TO PATRONAGE
             </button>
         </div>
     </div>
-    
-    <!-- Cart Overlay -->
-    <div id="cartOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
-    
+
     <script>
-        // Wait for DOM to load
         document.addEventListener('DOMContentLoaded', function() {
-            // Initialize variables
+            // Initialize cart
             let cart = [];
             let cartCount = 0;
             let cartTotal = 0;
-            
-            // Hero section animations
-            setTimeout(() => {
-                document.getElementById('heroTitle').classList.remove('opacity-0', 'translate-y-10');
-                document.getElementById('heroSubtitle').classList.remove('opacity-0', 'translate-y-10');
-                document.getElementById('heroButton').classList.remove('opacity-0', 'translate-y-10');
-            }, 300);
-            
-            // Create particles for hero section
-            function createParticles() {
-                const container = document.getElementById('particles-container');
-                if (!container) return;
-                
-                // Create 30 particles
-                for (let i = 0; i < 30; i++) {
-                    const particle = document.createElement('div');
-                    particle.classList.add('particle');
-                    
-                    // Random properties
-                    const size = Math.random() * 6 + 2;
-                    const posX = Math.random() * 100;
-                    const posY = Math.random() * 100;
-                    const delay = Math.random() * 5;
-                    const duration = Math.random() * 10 + 10;
-                    const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#D4AF37'];
-                    const color = colors[Math.floor(Math.random() * colors.length)];
-                    
-                    // Apply styles
-                    particle.style.width = `${size}px`;
-                    particle.style.height = `${size}px`;
-                    particle.style.left = `${posX}%`;
-                    particle.style.top = `${posY}%`;
-                    particle.style.backgroundColor = color;
-                    particle.style.animation = `float ${duration}s ease-in-out infinite`;
-                    particle.style.animationDelay = `${delay}s`;
-                    
-                    container.appendChild(particle);
-                }
-            }
-            
-            // Custom cursor
-            const customCursor = document.querySelector('.custom-cursor');
-            const cursorDot = document.querySelector('.cursor-dot');
-            
-            if (customCursor && cursorDot) {
-                document.addEventListener('mousemove', (e) => {
-                    customCursor.style.left = `${e.clientX - 10}px`;
-                    customCursor.style.top = `${e.clientY - 10}px`;
-                    cursorDot.style.left = `${e.clientX - 2}px`;
-                    cursorDot.style.top = `${e.clientY - 2}px`;
-                });
-                
-                // Interactive elements cursor effect
-                const interactiveElements = document.querySelectorAll('a, button, .image-zoom, .add-to-cart');
-                
-                interactiveElements.forEach(el => {
-                    el.addEventListener('mouseenter', () => {
-                        customCursor.style.transform = 'scale(1.5)';
-                        customCursor.style.borderColor = 'var(--gold-primary)';
-                    });
-                    
-                    el.addEventListener('mouseleave', () => {
-                        customCursor.style.transform = 'scale(1)';
-                        customCursor.style.borderColor = 'rgba(212, 175, 55, 0.5)';
-                    });
-                });
-            }
-            
-            // Create particles on load
-            createParticles();
-            
-            // Navbar scroll effect
-            let lastScrollTop = 0;
-            const navbar = document.getElementById('navbar');
-            
-            window.addEventListener('scroll', function() {
-                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-                
-                // Show/hide navbar based on scroll direction
-                if (scrollTop > lastScrollTop && scrollTop > 100) {
-                    // Scrolling down
-                    navbar.classList.add('-translate-y-full');
-                } else {
-                    // Scrolling up
-                    navbar.classList.remove('-translate-y-full');
-                    navbar.classList.add('glass-effect');
-                }
-                
-                // Always show navbar at the top
-                if (scrollTop <= 100) {
-                    navbar.classList.remove('glass-effect');
-                }
-                
-                lastScrollTop = scrollTop;
+
+            // GSAP Animations
+            gsap.registerPlugin(ScrollTrigger, TextPlugin);
+
+            // Animate hero title
+            gsap.from("#artTitle", {
+                duration: 1.5,
+                y: 100,
+                opacity: 0,
+                ease: "power3.out"
             });
-            
-            // Cart functionality
+
+            // Animate subtitle
+            gsap.from("#artSubtitle", {
+                duration: 1.2,
+                y: 50,
+                opacity: 0,
+                delay: 0.5,
+                ease: "power2.out"
+            });
+
+            // Animate CTA button
+            gsap.from("#exploreBtn", {
+                duration: 1,
+                y: 30,
+                opacity: 0,
+                delay: 1,
+                ease: "back.out(1.7)"
+            });
+
+            // Scroll-triggered animations for fade elements
+            const fadeElements = document.querySelectorAll('.scroll-fade');
+            fadeElements.forEach(el => {
+                gsap.from(el, {
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 80%",
+                        toggleActions: "play none none reverse"
+                    },
+                    y: 50,
+                    opacity: 0,
+                    duration: 1,
+                    ease: "power2.out"
+                });
+            });
+
+            // Custom Cursor
+            const cursorDot = document.querySelector('.cursor-dot');
+            const cursorRing = document.querySelector('.cursor-ring');
+
+            document.addEventListener('mousemove', (e) => {
+                cursorDot.style.left = `${e.clientX - 4}px`;
+                cursorDot.style.top = `${e.clientY - 4}px`;
+                
+                gsap.to(cursorRing, {
+                    duration: 0.5,
+                    x: e.clientX - 20,
+                    y: e.clientY - 20,
+                    ease: "power2.out"
+                });
+            });
+
+            // Interactive hover effects for cursor
+            const interactiveElements = document.querySelectorAll('a, button, .group');
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    gsap.to(cursorRing, { duration: 0.3, scale: 1.5, borderColor: "#FF6B6B" });
+                    gsap.to(cursorDot, { duration: 0.3, scale: 1.5, backgroundColor: "#4ECDC4" });
+                });
+                el.addEventListener('mouseleave', () => {
+                    gsap.to(cursorRing, { duration: 0.3, scale: 1, borderColor: "#4ECDC4" });
+                    gsap.to(cursorDot, { duration: 0.3, scale: 1, backgroundColor: "#FF6B6B" });
+                });
+            });
+
+            // Cart Functionality
             const cartButton = document.getElementById('cartButton');
             const cartSidebar = document.getElementById('cartSidebar');
             const closeCart = document.getElementById('closeCart');
-            const cartOverlay = document.getElementById('cartOverlay');
             const cartItemsContainer = document.getElementById('cartItems');
             const cartTotalElement = document.getElementById('cartTotal');
             const cartCountElement = document.getElementById('cartCount');
-            
+
             // Add to cart buttons
-            const addToCartButtons = document.querySelectorAll('.add-to-cart');
-            
-            addToCartButtons.forEach(button => {
+            document.querySelectorAll('.add-to-cart').forEach(button => {
                 button.addEventListener('click', function() {
-                    const id = this.getAttribute('data-id');
-                    const name = this.getAttribute('data-name');
-                    const price = parseFloat(this.getAttribute('data-price'));
-                    
-                    // Add to cart
+                    const id = this.dataset.id;
+                    const name = this.dataset.name;
+                    const price = parseFloat(this.dataset.price);
+
                     addToCart(id, name, price);
-                    
-                    // Animate cart button
-                    cartCountElement.classList.add('cart-pulse');
-                    setTimeout(() => {
-                        cartCountElement.classList.remove('cart-pulse');
-                    }, 500);
-                    
-                    // Button feedback with enhanced effect
-                    const originalText = this.textContent;
-                    const originalClasses = this.className;
-                    this.textContent = 'ADDED!';
-                    this.classList.add('bg-gradient-to-r', 'from-green-400', 'to-blue-500', 'text-white');
-                    
-                    setTimeout(() => {
-                        this.textContent = originalText;
-                        this.className = originalClasses;
-                    }, 1500);
+
+                    // Visual feedback
+                    gsap.to(this, {
+                        duration: 0.3,
+                        scale: 1.2,
+                        backgroundColor: "#4ECDC4",
+                        color: "#000",
+                        yoyo: true,
+                        repeat: 1
+                    });
+
+                    // Animate cart count
+                    gsap.to(cartCountElement, {
+                        duration: 0.3,
+                        scale: 1.5,
+                        yoyo: true,
+                        repeat: 1
+                    });
                 });
             });
-            
-            // Cart functions
+
             function addToCart(id, name, price) {
-                // Check if item already exists in cart
                 const existingItem = cart.find(item => item.id === id);
                 
                 if (existingItem) {
-                    existingItem.quantity += 1;
+                    existingItem.quantity++;
                 } else {
-                    cart.push({
-                        id: id,
-                        name: name,
-                        price: price,
-                        quantity: 1
-                    });
+                    cart.push({ id, name, price, quantity: 1 });
                 }
-                
-                // Update cart count and total
-                cartCount += 1;
+
+                cartCount++;
                 cartTotal += price;
-                
                 updateCartUI();
             }
-            
+
             function updateCartUI() {
-                // Update cart count
                 cartCountElement.textContent = cartCount;
-                
-                // Update cart total with animation
-                cartTotalElement.classList.remove('text-gradient');
-                void cartTotalElement.offsetWidth; // Trigger reflow
-                cartTotalElement.textContent = '$' + cartTotal.toFixed(2);
-                cartTotalElement.classList.add('text-gradient');
-                
-                // Update cart items
+                cartTotalElement.textContent = `$${cartTotal.toFixed(2)}`;
+
                 if (cart.length === 0) {
-                    cartItemsContainer.innerHTML = '<p class="font-thin-200 text-gray-500 text-center py-8">Your cart is empty</p>';
+                    cartItemsContainer.innerHTML = '<p class="text-center opacity-50 py-12">Your collection is currently empty.</p>';
                     return;
                 }
-                
-                let cartItemsHTML = '';
+
+                let cartHTML = '';
                 cart.forEach(item => {
-                    cartItemsHTML += `
-                        <div class="flex items-center mb-6 pb-6 thin-border-bottom border-gray-100 transition-smooth hover:translate-x-2">
-                            <div class="w-20 h-20 bg-gradient-to-r from-gray-100 to-gray-200 mr-4 flex items-center justify-center">
+                    cartHTML += `
+                        <div class="flex items-center mb-6 pb-6 border-b border-white/10">
+                            <div class="w-16 h-16 bg-gradient-to-br from-purple-500/20 to-cyan-500/20 mr-4 flex items-center justify-center">
                                 <span class="text-2xl">👟</span>
                             </div>
-                            <div class="flex-1">
-                                <h4 class="font-thin-200 text-sm mb-1">${item.name}</h4>
-                                <p class="font-thin-200 text-gray-500 text-xs mb-2">Size: 42</p>
-                                <div class="flex items-center justify-between">
-                                    <div class="flex items-center">
-                                        <button class="text-xs px-2 py-1 thin-border border-gray-300 hover:bg-gray-100" onclick="updateQuantity(${item.id}, -1)">-</button>
-                                        <span class="mx-3 text-sm font-medium">${item.quantity}</span>
-                                        <button class="text-xs px-2 py-1 thin-border border-gray-300 hover:bg-gray-100" onclick="updateQuantity(${item.id}, 1)">+</button>
-                                    </div>
-                                    <span class="font-thin-200 text-gradient">$${(item.price * item.quantity).toFixed(2)}</span>
-                                </div>
+                            <div class="flex-grow">
+                                <h4 class="font-medium">${item.name}</h4>
+                                <p class="text-sm opacity-70">Qty: ${item.quantity}</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-striped font-bold">$${(item.price * item.quantity).toFixed(2)}</p>
                             </div>
                         </div>
                     `;
                 });
-                
-                cartItemsContainer.innerHTML = cartItemsHTML;
+
+                cartItemsContainer.innerHTML = cartHTML;
             }
-            
-            // Make updateQuantity available globally
-            window.updateQuantity = function(id, change) {
-                const item = cart.find(item => item.id == id);
-                
-                if (item) {
-                    if (change === -1 && item.quantity === 1) {
-                        // Remove item from cart
-                        const itemIndex = cart.findIndex(item => item.id == id);
-                        cartTotal -= item.price;
-                        cartCount -= 1;
-                        cart.splice(itemIndex, 1);
-                    } else {
-                        item.quantity += change;
-                        cartTotal += change * item.price;
-                        cartCount += change;
-                    }
-                    
-                    updateCartUI();
-                }
-            };
-            
+
             // Cart sidebar toggle
-            cartButton.addEventListener('click', function() {
-                cartSidebar.classList.remove('translate-x-full');
-                cartOverlay.classList.remove('hidden');
+            cartButton.addEventListener('click', () => {
+                cartSidebar.style.transform = 'translateX(0)';
                 document.body.style.overflow = 'hidden';
             });
-            
-            closeCart.addEventListener('click', function() {
-                cartSidebar.classList.add('translate-x-full');
-                cartOverlay.classList.add('hidden');
+
+            closeCart.addEventListener('click', () => {
+                cartSidebar.style.transform = 'translateX(100%)';
                 document.body.style.overflow = 'auto';
             });
-            
-            cartOverlay.addEventListener('click', function() {
-                cartSidebar.classList.add('translate-x-full');
-                cartOverlay.classList.add('hidden');
-                document.body.style.overflow = 'auto';
-            });
-            
-            // Smooth scrolling for anchor links
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    
-                    const targetId = this.getAttribute('href');
-                    if (targetId === '#') return;
-                    
-                    const targetElement = document.querySelector(targetId);
-                    if (targetElement) {
-                        window.scrollTo({
-                            top: targetElement.offsetTop - 80,
-                            behavior: 'smooth'
-                        });
-                        
-                        // Close mobile menu if open
-                        document.body.style.overflow = 'auto';
-                    }
+
+            // Explore button animation
+            document.getElementById('exploreBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Create ripple effect
+                const ripple = document.createElement('div');
+                ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255,255,255,0.6);
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    pointer-events: none;
+                `;
+                
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size/2;
+                const y = e.clientY - rect.top - size/2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                
+                this.appendChild(ripple);
+                
+                // Scroll to showcase
+                gsap.to(window, {
+                    duration: 1.5,
+                    scrollTo: { y: "#showcase", offsetY: 80 },
+                    ease: "power2.inOut"
                 });
+                
+                setTimeout(() => ripple.remove(), 600);
             });
-            
-            // Initialize with navbar hidden
-            navbar.classList.add('-translate-y-full');
+
+            // Add CSS for ripple
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes ripple {
+                    to { transform: scale(4); opacity: 0; }
+                }
+                @keyframes patternFloat {
+                    0% { background-position: 0 0; }
+                    100% { background-position: 60px 60px; }
+                }
+            `;
+            document.head.appendChild(style);
         });
     </script>
 </body>
