@@ -9,6 +9,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
     <!-- Lottie for complex vector animations -->
     <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -425,87 +426,125 @@
             let cartCount = 0;
             let cartTotal = 0;
 
+            // Utility: sanitize strings for safe HTML insertion
+            function escapeHTML(str) {
+                const div = document.createElement('div');
+                div.appendChild(document.createTextNode(str));
+                return div.innerHTML;
+            }
+
+            // Utility: require a DOM element or throw with a descriptive message
+            function requireElement(id) {
+                const el = document.getElementById(id);
+                if (!el) {
+                    throw new Error('Required element #' + id + ' not found in the DOM');
+                }
+                return el;
+            }
+
             // GSAP Animations
-            gsap.registerPlugin(ScrollTrigger, TextPlugin);
+            if (typeof gsap === 'undefined') {
+                console.error('[LuxeStep] GSAP library failed to load. Animations will be disabled.');
+            } else {
+                try {
+                    gsap.registerPlugin(ScrollTrigger, TextPlugin);
+                } catch (pluginError) {
+                    console.error('[LuxeStep] Failed to register GSAP plugins:', pluginError);
+                }
+            }
 
             // Animate hero title
-            gsap.from("#artTitle", {
-                duration: 1.5,
-                y: 100,
-                opacity: 0,
-                ease: "power3.out"
-            });
+            if (typeof gsap !== 'undefined') {
+                try {
+                    gsap.from("#artTitle", {
+                        duration: 1.5,
+                        y: 100,
+                        opacity: 0,
+                        ease: "power3.out"
+                    });
 
-            // Animate subtitle
-            gsap.from("#artSubtitle", {
-                duration: 1.2,
-                y: 50,
-                opacity: 0,
-                delay: 0.5,
-                ease: "power2.out"
-            });
+                    gsap.from("#artSubtitle", {
+                        duration: 1.2,
+                        y: 50,
+                        opacity: 0,
+                        delay: 0.5,
+                        ease: "power2.out"
+                    });
 
-            // Animate CTA button
-            gsap.from("#exploreBtn", {
-                duration: 1,
-                y: 30,
-                opacity: 0,
-                delay: 1,
-                ease: "back.out(1.7)"
-            });
+                    gsap.from("#exploreBtn", {
+                        duration: 1,
+                        y: 30,
+                        opacity: 0,
+                        delay: 1,
+                        ease: "back.out(1.7)"
+                    });
 
-            // Scroll-triggered animations for fade elements
-            const fadeElements = document.querySelectorAll('.scroll-fade');
-            fadeElements.forEach(el => {
-                gsap.from(el, {
-                    scrollTrigger: {
-                        trigger: el,
-                        start: "top 80%",
-                        toggleActions: "play none none reverse"
-                    },
-                    y: 50,
-                    opacity: 0,
-                    duration: 1,
-                    ease: "power2.out"
-                });
-            });
+                    // Scroll-triggered animations for fade elements
+                    const fadeElements = document.querySelectorAll('.scroll-fade');
+                    fadeElements.forEach(el => {
+                        gsap.from(el, {
+                            scrollTrigger: {
+                                trigger: el,
+                                start: "top 80%",
+                                toggleActions: "play none none reverse"
+                            },
+                            y: 50,
+                            opacity: 0,
+                            duration: 1,
+                            ease: "power2.out"
+                        });
+                    });
+                } catch (animError) {
+                    console.error('[LuxeStep] Hero animation error:', animError);
+                }
+            }
 
             // Custom Cursor
             const cursorDot = document.querySelector('.cursor-dot');
             const cursorRing = document.querySelector('.cursor-ring');
 
-            document.addEventListener('mousemove', (e) => {
-                cursorDot.style.left = `${e.clientX - 4}px`;
-                cursorDot.style.top = `${e.clientY - 4}px`;
-                
-                gsap.to(cursorRing, {
-                    duration: 0.5,
-                    x: e.clientX - 20,
-                    y: e.clientY - 20,
-                    ease: "power2.out"
-                });
-            });
+            if (cursorDot && cursorRing && typeof gsap !== 'undefined') {
+                document.addEventListener('mousemove', (e) => {
+                    cursorDot.style.left = `${e.clientX - 4}px`;
+                    cursorDot.style.top = `${e.clientY - 4}px`;
 
-            // Interactive hover effects for cursor
-            const interactiveElements = document.querySelectorAll('a, button, .group');
-            interactiveElements.forEach(el => {
-                el.addEventListener('mouseenter', () => {
-                    gsap.to(cursorRing, { duration: 0.3, scale: 1.5, borderColor: "#FF6B6B" });
-                    gsap.to(cursorDot, { duration: 0.3, scale: 1.5, backgroundColor: "#4ECDC4" });
+                    gsap.to(cursorRing, {
+                        duration: 0.5,
+                        x: e.clientX - 20,
+                        y: e.clientY - 20,
+                        ease: "power2.out"
+                    });
                 });
-                el.addEventListener('mouseleave', () => {
-                    gsap.to(cursorRing, { duration: 0.3, scale: 1, borderColor: "#4ECDC4" });
-                    gsap.to(cursorDot, { duration: 0.3, scale: 1, backgroundColor: "#FF6B6B" });
+
+                // Interactive hover effects for cursor
+                const interactiveElements = document.querySelectorAll('a, button, .group');
+                interactiveElements.forEach(el => {
+                    el.addEventListener('mouseenter', () => {
+                        gsap.to(cursorRing, { duration: 0.3, scale: 1.5, borderColor: "#FF6B6B" });
+                        gsap.to(cursorDot, { duration: 0.3, scale: 1.5, backgroundColor: "#4ECDC4" });
+                    });
+                    el.addEventListener('mouseleave', () => {
+                        gsap.to(cursorRing, { duration: 0.3, scale: 1, borderColor: "#4ECDC4" });
+                        gsap.to(cursorDot, { duration: 0.3, scale: 1, backgroundColor: "#FF6B6B" });
+                    });
                 });
-            });
+            } else if (!cursorDot || !cursorRing) {
+                console.warn('[LuxeStep] Custom cursor elements not found; cursor effects disabled.');
+            }
 
             // Cart Functionality
-            const cartButton = document.getElementById('cartButton');
-            const cartSidebar = document.getElementById('cartSidebar');
-            const closeCart = document.getElementById('closeCart');
-            const cartItemsContainer = document.getElementById('cartItems');
-            const cartTotalElement = document.getElementById('cartTotal');
-            const cartCountElement = document.getElementById('cartCount');
+            let cartButton, cartSidebar, closeCart, cartItemsContainer, cartTotalElement, cartCountElement;
+            try {
+                cartButton = requireElement('cartButton');
+                cartSidebar = requireElement('cartSidebar');
+                closeCart = requireElement('closeCart');
+                cartItemsContainer = requireElement('cartItems');
+                cartTotalElement = requireElement('cartTotal');
+                cartCountElement = requireElement('cartCount');
+            } catch (domError) {
+                console.error('[LuxeStep] Cart initialization failed:', domError.message);
+                return;
+            }
 
             // Add to cart buttons
             document.querySelectorAll('.add-to-cart').forEach(button => {
@@ -514,70 +553,89 @@
                     const name = this.dataset.name;
                     const price = parseFloat(this.dataset.price);
 
+                    if (!id || !name) {
+                        console.error('[LuxeStep] Add-to-cart button missing required data attributes (id, name).', this);
+                        return;
+                    }
+                    if (isNaN(price) || price < 0) {
+                        console.error('[LuxeStep] Invalid price for product "' + name + '":', this.dataset.price);
+                        return;
+                    }
+
                     addToCart(id, name, price);
 
                     // Visual feedback
-                    gsap.to(this, {
-                        duration: 0.3,
-                        scale: 1.2,
-                        backgroundColor: "#4ECDC4",
-                        color: "#000",
-                        yoyo: true,
-                        repeat: 1
-                    });
+                    if (typeof gsap !== 'undefined') {
+                        gsap.to(this, {
+                            duration: 0.3,
+                            scale: 1.2,
+                            backgroundColor: "#4ECDC4",
+                            color: "#000",
+                            yoyo: true,
+                            repeat: 1
+                        });
 
-                    // Animate cart count
-                    gsap.to(cartCountElement, {
-                        duration: 0.3,
-                        scale: 1.5,
-                        yoyo: true,
-                        repeat: 1
-                    });
+                        gsap.to(cartCountElement, {
+                            duration: 0.3,
+                            scale: 1.5,
+                            yoyo: true,
+                            repeat: 1
+                        });
+                    }
                 });
             });
 
             function addToCart(id, name, price) {
-                const existingItem = cart.find(item => item.id === id);
-                
-                if (existingItem) {
-                    existingItem.quantity++;
-                } else {
-                    cart.push({ id, name, price, quantity: 1 });
-                }
+                try {
+                    const existingItem = cart.find(item => item.id === id);
 
-                cartCount++;
-                cartTotal += price;
-                updateCartUI();
+                    if (existingItem) {
+                        existingItem.quantity++;
+                    } else {
+                        cart.push({ id, name, price, quantity: 1 });
+                    }
+
+                    cartCount++;
+                    cartTotal += price;
+                    updateCartUI();
+                } catch (cartError) {
+                    console.error('[LuxeStep] Error adding item to cart:', cartError);
+                }
             }
 
             function updateCartUI() {
-                cartCountElement.textContent = cartCount;
-                cartTotalElement.textContent = `$${cartTotal.toFixed(2)}`;
+                try {
+                    cartCountElement.textContent = cartCount;
+                    cartTotalElement.textContent = `$${cartTotal.toFixed(2)}`;
 
-                if (cart.length === 0) {
-                    cartItemsContainer.innerHTML = '<p class="text-center opacity-50 py-12">Your collection is currently empty.</p>';
-                    return;
+                    if (cart.length === 0) {
+                        cartItemsContainer.innerHTML = '<p class="text-center opacity-50 py-12">Your collection is currently empty.</p>';
+                        return;
+                    }
+
+                    let cartHTML = '';
+                    cart.forEach(item => {
+                        const safeName = escapeHTML(item.name);
+                        cartHTML += `
+                            <div class="flex items-center mb-6 pb-6 border-b border-white/10">
+                                <div class="w-16 h-16 bg-gradient-to-br from-purple-500/20 to-cyan-500/20 mr-4 flex items-center justify-center">
+                                    <span class="text-2xl">👟</span>
+                                </div>
+                                <div class="flex-grow">
+                                    <h4 class="font-medium">${safeName}</h4>
+                                    <p class="text-sm opacity-70">Qty: ${item.quantity}</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-striped font-bold">$${(item.price * item.quantity).toFixed(2)}</p>
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    cartItemsContainer.innerHTML = cartHTML;
+                } catch (uiError) {
+                    console.error('[LuxeStep] Error updating cart UI:', uiError);
                 }
-
-                let cartHTML = '';
-                cart.forEach(item => {
-                    cartHTML += `
-                        <div class="flex items-center mb-6 pb-6 border-b border-white/10">
-                            <div class="w-16 h-16 bg-gradient-to-br from-purple-500/20 to-cyan-500/20 mr-4 flex items-center justify-center">
-                                <span class="text-2xl">👟</span>
-                            </div>
-                            <div class="flex-grow">
-                                <h4 class="font-medium">${item.name}</h4>
-                                <p class="text-sm opacity-70">Qty: ${item.quantity}</p>
-                            </div>
-                            <div class="text-right">
-                                <p class="text-striped font-bold">$${(item.price * item.quantity).toFixed(2)}</p>
-                            </div>
-                        </div>
-                    `;
-                });
-
-                cartItemsContainer.innerHTML = cartHTML;
             }
 
             // Cart sidebar toggle
@@ -591,41 +649,80 @@
                 document.body.style.overflow = 'auto';
             });
 
-            // Explore button animation
-            document.getElementById('exploreBtn').addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                // Create ripple effect
-                const ripple = document.createElement('div');
-                ripple.style.cssText = `
-                    position: absolute;
-                    border-radius: 50%;
-                    background: rgba(255,255,255,0.6);
-                    transform: scale(0);
-                    animation: ripple 0.6s linear;
-                    pointer-events: none;
-                `;
-                
-                const rect = this.getBoundingClientRect();
-                const size = Math.max(rect.width, rect.height);
-                const x = e.clientX - rect.left - size/2;
-                const y = e.clientY - rect.top - size/2;
-                
-                ripple.style.width = ripple.style.height = size + 'px';
-                ripple.style.left = x + 'px';
-                ripple.style.top = y + 'px';
-                
-                this.appendChild(ripple);
-                
-                // Scroll to showcase
-                gsap.to(window, {
-                    duration: 1.5,
-                    scrollTo: { y: "#showcase", offsetY: 80 },
-                    ease: "power2.inOut"
+            // Newsletter subscription
+            const subscribeBtn = document.querySelector('footer button');
+            const emailInput = document.querySelector('footer input[type="email"]');
+            if (subscribeBtn && emailInput) {
+                subscribeBtn.addEventListener('click', function() {
+                    const email = emailInput.value.trim();
+                    if (!email) {
+                        console.warn('[LuxeStep] Newsletter subscription attempted with empty email.');
+                        emailInput.style.borderColor = '#FF6B6B';
+                        setTimeout(() => { emailInput.style.borderColor = ''; }, 2000);
+                        return;
+                    }
+                    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                        console.warn('[LuxeStep] Newsletter subscription attempted with invalid email:', email);
+                        emailInput.style.borderColor = '#FF6B6B';
+                        setTimeout(() => { emailInput.style.borderColor = ''; }, 2000);
+                        return;
+                    }
+                    console.info('[LuxeStep] Newsletter subscription submitted for:', email);
+                    emailInput.value = '';
+                    subscribeBtn.textContent = 'SUBSCRIBED';
+                    setTimeout(() => { subscribeBtn.textContent = 'SUBSCRIBE'; }, 3000);
                 });
-                
-                setTimeout(() => ripple.remove(), 600);
-            });
+            } else {
+                console.warn('[LuxeStep] Newsletter elements not found; subscription disabled.');
+            }
+
+            // Explore button animation
+            const exploreBtn = document.getElementById('exploreBtn');
+            if (exploreBtn) {
+                exploreBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+
+                    // Create ripple effect
+                    const ripple = document.createElement('div');
+                    ripple.style.cssText = `
+                        position: absolute;
+                        border-radius: 50%;
+                        background: rgba(255,255,255,0.6);
+                        transform: scale(0);
+                        animation: ripple 0.6s linear;
+                        pointer-events: none;
+                    `;
+
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size/2;
+                    const y = e.clientY - rect.top - size/2;
+
+                    ripple.style.width = ripple.style.height = size + 'px';
+                    ripple.style.left = x + 'px';
+                    ripple.style.top = y + 'px';
+
+                    this.appendChild(ripple);
+
+                    // Scroll to showcase section
+                    const showcase = document.getElementById('showcase');
+                    if (typeof gsap !== 'undefined' && gsap.plugins && gsap.plugins.scrollTo) {
+                        gsap.to(window, {
+                            duration: 1.5,
+                            scrollTo: { y: "#showcase", offsetY: 80 },
+                            ease: "power2.inOut"
+                        });
+                    } else if (showcase) {
+                        showcase.scrollIntoView({ behavior: 'smooth' });
+                    } else {
+                        console.warn('[LuxeStep] Cannot scroll to showcase: section not found and ScrollToPlugin unavailable.');
+                    }
+
+                    setTimeout(() => ripple.remove(), 600);
+                });
+            } else {
+                console.warn('[LuxeStep] Explore button (#exploreBtn) not found.');
+            }
 
             // Add CSS for ripple
             const style = document.createElement('style');
