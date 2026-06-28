@@ -98,23 +98,21 @@
         }
 
         /* === INTERACTIVE CURSOR === */
+        .cursor-base {
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            mix-blend-mode: difference;
+        }
         .cursor-dot { 
             width: 8px; height: 8px; 
             background: #FF6B6B; 
-            border-radius: 50%; 
-            position: fixed; 
-            pointer-events: none; 
             z-index: 9999; 
-            mix-blend-mode: difference;
         }
         .cursor-ring { 
             width: 40px; height: 40px; 
             border: 1px solid #4ECDC4; 
-            border-radius: 50%; 
-            position: fixed; 
-            pointer-events: none; 
             z-index: 9998; 
-            mix-blend-mode: difference;
             transition: transform 0.1s ease-out;
         }
 
@@ -153,8 +151,8 @@
     </svg>
 
     <!-- Interactive Cursor Elements -->
-    <div class="cursor-dot"></div>
-    <div class="cursor-ring"></div>
+    <div class="cursor-base cursor-dot"></div>
+    <div class="cursor-base cursor-ring"></div>
 
     <!-- Navigation as Artistic Element -->
     <nav id="artNav" class="fixed top-0 w-full z-50 py-6 px-8 mix-blend-difference">
@@ -238,69 +236,8 @@
                 <p class="text-xl opacity-80 max-w-3xl mx-auto scroll-fade">A curated selection where design transcends function. Each piece is part of a limited series.</p>
             </div>
 
-            <!-- Artistic Product Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-                <!-- Product 1 with Filter Effect -->
-                <div class="group scroll-fade">
-                    <div class="overflow-hidden mb-6 h-[500px] relative filter-watercolor">
-                        <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&auto=format&fit=crop&w=1925&q=80" 
-                             alt="Aether Runner" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-                    </div>
-                    <div class="text-center">
-                        <h4 class="text-2xl artistic-serif mb-2 group-hover:text-striped transition-all duration-500">"AETHER RUNNER"</h4>
-                        <p class="text-sm uppercase tracking-widest opacity-70 mb-4">SERIES NO. 01</p>
-                        <div class="flex items-center justify-between">
-                            <span class="text-2xl font-light text-striped">$249</span>
-                            <button class="add-to-cart border border-white/30 px-6 py-2 text-sm tracking-widest hover:bg-white hover:text-black transition-all duration-300" 
-                                    data-name="Aether Runner" data-price="249" data-id="1">
-                                ACQUIRE
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 2 with Glitch Effect -->
-                <div class="group scroll-fade" style="animation-delay: 0.2s;">
-                    <div class="overflow-hidden mb-6 h-[500px] relative">
-                        <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1927&q=80" 
-                             alt="Velox Classic" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-                        <div class="absolute inset-0 filter-glitch opacity-0 group-hover:opacity-30 transition-opacity duration-500"></div>
-                    </div>
-                    <div class="text-center">
-                        <h4 class="text-2xl artistic-serif mb-2 group-hover:text-striped transition-all duration-500">"VELOX CLASSIC"</h4>
-                        <p class="text-sm uppercase tracking-widest opacity-70 mb-4">SERIES NO. 02</p>
-                        <div class="flex items-center justify-between">
-                            <span class="text-2xl font-light text-striped">$319</span>
-                            <button class="add-to-cart border border-white/30 px-6 py-2 text-sm tracking-widest hover:bg-white hover:text-black transition-all duration-300" 
-                                    data-name="Velox Classic" data-price="319" data-id="2">
-                                ACQUIRE
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 3 with Pencil Filter -->
-                <div class="group scroll-fade" style="animation-delay: 0.4s;">
-                    <div class="overflow-hidden mb-6 h-[500px] relative filter-pencil">
-                        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1964&q=80" 
-                             alt="Nova Sneaker" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
-                    </div>
-                    <div class="text-center">
-                        <h4 class="text-2xl artistic-serif mb-2 group-hover:text-striped transition-all duration-500">"NOVA SNEAKER"</h4>
-                        <p class="text-sm uppercase tracking-widest opacity-70 mb-4">SERIES NO. 03</p>
-                        <div class="flex items-center justify-between">
-                            <span class="text-2xl font-light text-striped">$189</span>
-                            <button class="add-to-cart border border-white/30 px-6 py-2 text-sm tracking-widest hover:bg-white hover:text-black transition-all duration-300" 
-                                    data-name="Nova Sneaker" data-price="189" data-id="3">
-                                ACQUIRE
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <!-- Artistic Product Grid (rendered dynamically from product data) -->
+            <div id="productGrid" class="grid grid-cols-1 md:grid-cols-3 gap-12"></div>
         </div>
     </section>
 
@@ -326,36 +263,8 @@
                         Each piece begins as a data sculpture before becoming tactile reality.
                     </p>
                     
-                    <!-- Animated Process Steps -->
-                    <div class="space-y-8">
-                        <div class="flex items-start scroll-fade" style="animation-delay: 0.2s;">
-                            <div class="border border-white/20 rounded-full w-10 h-10 flex items-center justify-center mr-4 mt-1">
-                                <span class="text-striped font-bold">01</span>
-                            </div>
-                            <div>
-                                <h4 class="text-xl artistic-serif mb-2">DIGITAL SCULPTING</h4>
-                                <p class="opacity-70">Forms are crafted in virtual space using algorithmic design principles.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start scroll-fade" style="animation-delay: 0.3s;">
-                            <div class="border border-white/20 rounded-full w-10 h-10 flex items-center justify-center mr-4 mt-1">
-                                <span class="text-striped font-bold">02</span>
-                            </div>
-                            <div>
-                                <h4 class="text-xl artistic-serif mb-2">MATERIAL ALCHESTRY</h4>
-                                <p class="opacity-70">Sustainable composites are engineered for aesthetic and performance.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start scroll-fade" style="animation-delay: 0.4s;">
-                            <div class="border border-white/20 rounded-full w-10 h-10 flex items-center justify-center mr-4 mt-1">
-                                <span class="text-striped font-bold">03</span>
-                            </div>
-                            <div>
-                                <h4 class="text-xl artistic-serif mb-2">HAND-ASSEMBLY</h4>
-                                <p class="opacity-70">Master artisans bring the digital vision into physical form.</p>
-                            </div>
-                        </div>
-                    </div>
+                    <!-- Animated Process Steps (rendered dynamically from step data) -->
+                    <div id="processSteps" class="space-y-8"></div>
                 </div>
                 
                 <!-- Animated Visual -->
@@ -420,55 +329,147 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Initialize cart
+            // =============================================
+            // DATA DEFINITIONS
+            // =============================================
+
+            const products = [
+                {
+                    id: '1',
+                    name: 'Aether Runner',
+                    series: '01',
+                    price: 249,
+                    image: 'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&auto=format&fit=crop&w=1925&q=80',
+                    filterClass: 'filter-watercolor',
+                    overlayOpacity: '60',
+                    delay: 0
+                },
+                {
+                    id: '2',
+                    name: 'Velox Classic',
+                    series: '02',
+                    price: 319,
+                    image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1927&q=80',
+                    filterClass: '',
+                    glitch: true,
+                    overlayOpacity: '60',
+                    delay: 0.2
+                },
+                {
+                    id: '3',
+                    name: 'Nova Sneaker',
+                    series: '03',
+                    price: 189,
+                    image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1964&q=80',
+                    filterClass: 'filter-pencil',
+                    overlayOpacity: '40',
+                    delay: 0.4
+                }
+            ];
+
+            const processSteps = [
+                { number: '01', title: 'DIGITAL SCULPTING', description: 'Forms are crafted in virtual space using algorithmic design principles.', delay: 0.2 },
+                { number: '02', title: 'MATERIAL ALCHESTRY', description: 'Sustainable composites are engineered for aesthetic and performance.', delay: 0.3 },
+                { number: '03', title: 'HAND-ASSEMBLY', description: 'Master artisans bring the digital vision into physical form.', delay: 0.4 }
+            ];
+
+            // =============================================
+            // SHARED UTILITIES
+            // =============================================
+
+            /** Animate an element into view with a y-offset fade-in */
+            function animateEntry(selector, { duration = 1, y = 50, delay = 0, ease = 'power2.out' } = {}) {
+                gsap.from(selector, { duration, y, opacity: 0, delay, ease });
+            }
+
+            /** Set up scroll-triggered fade-in for all .scroll-fade elements */
+            function initScrollFadeAnimations() {
+                document.querySelectorAll('.scroll-fade').forEach(el => {
+                    gsap.from(el, {
+                        scrollTrigger: { trigger: el, start: 'top 80%', toggleActions: 'play none none reverse' },
+                        y: 50, opacity: 0, duration: 1, ease: 'power2.out'
+                    });
+                });
+            }
+
+            /** Apply interactive hover state to cursor elements */
+            function setupCursorHover(cursorRing, cursorDot) {
+                document.querySelectorAll('a, button, .group').forEach(el => {
+                    el.addEventListener('mouseenter', () => {
+                        gsap.to(cursorRing, { duration: 0.3, scale: 1.5, borderColor: '#FF6B6B' });
+                        gsap.to(cursorDot, { duration: 0.3, scale: 1.5, backgroundColor: '#4ECDC4' });
+                    });
+                    el.addEventListener('mouseleave', () => {
+                        gsap.to(cursorRing, { duration: 0.3, scale: 1, borderColor: '#4ECDC4' });
+                        gsap.to(cursorDot, { duration: 0.3, scale: 1, backgroundColor: '#FF6B6B' });
+                    });
+                });
+            }
+
+            /** Render a product card from data */
+            function renderProductCard(product) {
+                const glitchLayer = product.glitch
+                    ? '<div class="absolute inset-0 filter-glitch opacity-0 group-hover:opacity-30 transition-opacity duration-500"></div>'
+                    : '';
+                return `
+                    <div class="group scroll-fade" ${product.delay ? `style="animation-delay: ${product.delay}s;"` : ''}>
+                        <div class="overflow-hidden mb-6 h-[500px] relative ${product.filterClass}">
+                            <img src="${product.image}" alt="${product.name}"
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/${product.overlayOpacity} via-transparent to-transparent"></div>
+                            ${glitchLayer}
+                        </div>
+                        <div class="text-center">
+                            <h4 class="text-2xl artistic-serif mb-2 group-hover:text-striped transition-all duration-500">"${product.name.toUpperCase()}"</h4>
+                            <p class="text-sm uppercase tracking-widest opacity-70 mb-4">SERIES NO. ${product.series}</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-light text-striped">$${product.price}</span>
+                                <button class="add-to-cart border border-white/30 px-6 py-2 text-sm tracking-widest hover:bg-white hover:text-black transition-all duration-300"
+                                        data-name="${product.name}" data-price="${product.price}" data-id="${product.id}">
+                                    ACQUIRE
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            /** Render a process step from data */
+            function renderProcessStep(step) {
+                return `
+                    <div class="flex items-start scroll-fade" style="animation-delay: ${step.delay}s;">
+                        <div class="border border-white/20 rounded-full w-10 h-10 flex items-center justify-center mr-4 mt-1">
+                            <span class="text-striped font-bold">${step.number}</span>
+                        </div>
+                        <div>
+                            <h4 class="text-xl artistic-serif mb-2">${step.title}</h4>
+                            <p class="opacity-70">${step.description}</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // =============================================
+            // INITIALIZATION
+            // =============================================
+
             let cart = [];
             let cartCount = 0;
             let cartTotal = 0;
 
-            // GSAP Animations
             gsap.registerPlugin(ScrollTrigger, TextPlugin);
 
-            // Animate hero title
-            gsap.from("#artTitle", {
-                duration: 1.5,
-                y: 100,
-                opacity: 0,
-                ease: "power3.out"
-            });
+            // Render product grid and process steps from data
+            document.getElementById('productGrid').innerHTML = products.map(renderProductCard).join('');
+            document.getElementById('processSteps').innerHTML = processSteps.map(renderProcessStep).join('');
 
-            // Animate subtitle
-            gsap.from("#artSubtitle", {
-                duration: 1.2,
-                y: 50,
-                opacity: 0,
-                delay: 0.5,
-                ease: "power2.out"
-            });
+            // Hero entry animations using shared utility
+            animateEntry('#artTitle', { duration: 1.5, y: 100, ease: 'power3.out' });
+            animateEntry('#artSubtitle', { duration: 1.2, y: 50, delay: 0.5 });
+            animateEntry('#exploreBtn', { duration: 1, y: 30, delay: 1, ease: 'back.out(1.7)' });
 
-            // Animate CTA button
-            gsap.from("#exploreBtn", {
-                duration: 1,
-                y: 30,
-                opacity: 0,
-                delay: 1,
-                ease: "back.out(1.7)"
-            });
-
-            // Scroll-triggered animations for fade elements
-            const fadeElements = document.querySelectorAll('.scroll-fade');
-            fadeElements.forEach(el => {
-                gsap.from(el, {
-                    scrollTrigger: {
-                        trigger: el,
-                        start: "top 80%",
-                        toggleActions: "play none none reverse"
-                    },
-                    y: 50,
-                    opacity: 0,
-                    duration: 1,
-                    ease: "power2.out"
-                });
-            });
+            // Scroll-triggered fades
+            initScrollFadeAnimations();
 
             // Custom Cursor
             const cursorDot = document.querySelector('.cursor-dot');
@@ -477,29 +478,15 @@
             document.addEventListener('mousemove', (e) => {
                 cursorDot.style.left = `${e.clientX - 4}px`;
                 cursorDot.style.top = `${e.clientY - 4}px`;
-                
-                gsap.to(cursorRing, {
-                    duration: 0.5,
-                    x: e.clientX - 20,
-                    y: e.clientY - 20,
-                    ease: "power2.out"
-                });
+                gsap.to(cursorRing, { duration: 0.5, x: e.clientX - 20, y: e.clientY - 20, ease: 'power2.out' });
             });
 
-            // Interactive hover effects for cursor
-            const interactiveElements = document.querySelectorAll('a, button, .group');
-            interactiveElements.forEach(el => {
-                el.addEventListener('mouseenter', () => {
-                    gsap.to(cursorRing, { duration: 0.3, scale: 1.5, borderColor: "#FF6B6B" });
-                    gsap.to(cursorDot, { duration: 0.3, scale: 1.5, backgroundColor: "#4ECDC4" });
-                });
-                el.addEventListener('mouseleave', () => {
-                    gsap.to(cursorRing, { duration: 0.3, scale: 1, borderColor: "#4ECDC4" });
-                    gsap.to(cursorDot, { duration: 0.3, scale: 1, backgroundColor: "#FF6B6B" });
-                });
-            });
+            setupCursorHover(cursorRing, cursorDot);
 
-            // Cart Functionality
+            // =============================================
+            // CART FUNCTIONALITY
+            // =============================================
+
             const cartButton = document.getElementById('cartButton');
             const cartSidebar = document.getElementById('cartSidebar');
             const closeCart = document.getElementById('closeCart');
@@ -507,7 +494,6 @@
             const cartTotalElement = document.getElementById('cartTotal');
             const cartCountElement = document.getElementById('cartCount');
 
-            // Add to cart buttons
             document.querySelectorAll('.add-to-cart').forEach(button => {
                 button.addEventListener('click', function() {
                     const id = this.dataset.id;
@@ -516,35 +502,18 @@
 
                     addToCart(id, name, price);
 
-                    // Visual feedback
-                    gsap.to(this, {
-                        duration: 0.3,
-                        scale: 1.2,
-                        backgroundColor: "#4ECDC4",
-                        color: "#000",
-                        yoyo: true,
-                        repeat: 1
-                    });
-
-                    // Animate cart count
-                    gsap.to(cartCountElement, {
-                        duration: 0.3,
-                        scale: 1.5,
-                        yoyo: true,
-                        repeat: 1
-                    });
+                    gsap.to(this, { duration: 0.3, scale: 1.2, backgroundColor: '#4ECDC4', color: '#000', yoyo: true, repeat: 1 });
+                    gsap.to(cartCountElement, { duration: 0.3, scale: 1.5, yoyo: true, repeat: 1 });
                 });
             });
 
             function addToCart(id, name, price) {
                 const existingItem = cart.find(item => item.id === id);
-                
                 if (existingItem) {
                     existingItem.quantity++;
                 } else {
                     cart.push({ id, name, price, quantity: 1 });
                 }
-
                 cartCount++;
                 cartTotal += price;
                 updateCartUI();
@@ -559,25 +528,20 @@
                     return;
                 }
 
-                let cartHTML = '';
-                cart.forEach(item => {
-                    cartHTML += `
-                        <div class="flex items-center mb-6 pb-6 border-b border-white/10">
-                            <div class="w-16 h-16 bg-gradient-to-br from-purple-500/20 to-cyan-500/20 mr-4 flex items-center justify-center">
-                                <span class="text-2xl">👟</span>
-                            </div>
-                            <div class="flex-grow">
-                                <h4 class="font-medium">${item.name}</h4>
-                                <p class="text-sm opacity-70">Qty: ${item.quantity}</p>
-                            </div>
-                            <div class="text-right">
-                                <p class="text-striped font-bold">$${(item.price * item.quantity).toFixed(2)}</p>
-                            </div>
+                cartItemsContainer.innerHTML = cart.map(item => `
+                    <div class="flex items-center mb-6 pb-6 border-b border-white/10">
+                        <div class="w-16 h-16 bg-gradient-to-br from-purple-500/20 to-cyan-500/20 mr-4 flex items-center justify-center">
+                            <span class="text-2xl">${String.fromCodePoint(0x1F45F)}</span>
                         </div>
-                    `;
-                });
-
-                cartItemsContainer.innerHTML = cartHTML;
+                        <div class="flex-grow">
+                            <h4 class="font-medium">${item.name}</h4>
+                            <p class="text-sm opacity-70">Qty: ${item.quantity}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-striped font-bold">$${(item.price * item.quantity).toFixed(2)}</p>
+                        </div>
+                    </div>
+                `).join('');
             }
 
             // Cart sidebar toggle
@@ -591,52 +555,26 @@
                 document.body.style.overflow = 'auto';
             });
 
-            // Explore button animation
+            // Explore button with ripple
             document.getElementById('exploreBtn').addEventListener('click', function(e) {
                 e.preventDefault();
-                
-                // Create ripple effect
                 const ripple = document.createElement('div');
-                ripple.style.cssText = `
-                    position: absolute;
-                    border-radius: 50%;
-                    background: rgba(255,255,255,0.6);
-                    transform: scale(0);
-                    animation: ripple 0.6s linear;
-                    pointer-events: none;
-                `;
-                
+                ripple.style.cssText = 'position:absolute;border-radius:50%;background:rgba(255,255,255,0.6);transform:scale(0);animation:ripple 0.6s linear;pointer-events:none;';
                 const rect = this.getBoundingClientRect();
                 const size = Math.max(rect.width, rect.height);
-                const x = e.clientX - rect.left - size/2;
-                const y = e.clientY - rect.top - size/2;
-                
                 ripple.style.width = ripple.style.height = size + 'px';
-                ripple.style.left = x + 'px';
-                ripple.style.top = y + 'px';
-                
+                ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+                ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
                 this.appendChild(ripple);
-                
-                // Scroll to showcase
-                gsap.to(window, {
-                    duration: 1.5,
-                    scrollTo: { y: "#showcase", offsetY: 80 },
-                    ease: "power2.inOut"
-                });
-                
+                gsap.to(window, { duration: 1.5, scrollTo: { y: '#showcase', offsetY: 80 }, ease: 'power2.inOut' });
                 setTimeout(() => ripple.remove(), 600);
             });
 
-            // Add CSS for ripple
+            // Inject runtime keyframes
             const style = document.createElement('style');
             style.textContent = `
-                @keyframes ripple {
-                    to { transform: scale(4); opacity: 0; }
-                }
-                @keyframes patternFloat {
-                    0% { background-position: 0 0; }
-                    100% { background-position: 60px 60px; }
-                }
+                @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+                @keyframes patternFloat { 0% { background-position: 0 0; } 100% { background-position: 60px 60px; } }
             `;
             document.head.appendChild(style);
         });
